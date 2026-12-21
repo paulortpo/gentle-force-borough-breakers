@@ -3,3 +3,4 @@ art/raw/
 *.sav
 *.log
 .DS_Store
+media/captures/

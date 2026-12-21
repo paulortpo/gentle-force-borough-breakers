@@ -1,134 +1,224 @@
-# Gentle Force: Borough Breakers
+<div align="center">
 
-**Run & gun 2D en pixel art, escrito en Rust (macroquad), para la Gentleman Game Jam de la comunidad de Alan / Gentleman Programming.**
+# GENTLE FORCE: BOROUGH BREAKERS
 
-Inspirado en el espíritu de **Fighting Force** (PS1, 1997): acción urbana, personajes con estilo propio y ganas de limpiar el barrio. Universo, personajes, sprites, música y sonidos originales; el escenario es una **Nueva York moderna y muy grafiteada**.
+### Run & gun 2D en pixel art · Rust + WebAssembly · Nueva York grafiteada
+
+[![Jugar ahora](https://img.shields.io/badge/%E2%96%B6_JUGAR_AHORA-GitHub_Pages-ff3d8b?style=for-the-badge)](https://paulortpo.github.io/gentle-force-borough-breakers/)
+[![Repo](https://img.shields.io/badge/GitHub-paulortpo%2Fgentle--force-2de2e6?style=for-the-badge&logo=github)](https://github.com/paulortpo/gentle-force-borough-breakers)
+[![Rust](https://img.shields.io/badge/Rust-1.100-ffd23f?style=for-the-badge&logo=rust&logoColor=black)](https://www.rust-lang.org/)
+[![macroquad](https://img.shields.io/badge/macroquad-0.4-9b5cff?style=for-the-badge)](https://macroquad.rs/)
+[![Gentleman Game Jam](https://img.shields.io/badge/Gentleman_Game_Jam-2025-ff3d8b?style=for-the-badge)](https://gentlemanprogramming.com/)
+
+**Inspirado en Fighting Force (PS1, 1997) · Hecho para la Gentleman Game Jam de la comunidad de Alan / Gentleman Programming**
+
+</div>
+
+![Tráiler de Gentle Force: Borough Breakers](media/trailer.gif)
+
+> *Tráiler: título → selector de personajes → El Bronx → jefe del Bronx → Laboratorio Subterráneo → El Rey del Sindicato → Victoria.*
+
+---
+
+## 🎮 ¿Qué es?
+
+**Gentle Force: Borough Breakers** es un **run & gun 2D de desplazamiento lateral** con estética **pixel art de 16 bits**, jugable directamente en el navegador (PC y celular) y también compilable como aplicación nativa de escritorio.
+
+El **Sindicato del Asfalto** tomó los cinco distritos de Nueva York: cobra peaje en el Bronx, controla el subway, compró la comisaría y puso su torre en el centro. Tres **capos de la tecnología** —con los colores de Google, Apple y NVIDIA— salen a recuperar la ciudad manzana por manzana… y un cuarto personaje secreto, **EL GENTLEMAN**, se suma si conocés el código Konami.
+
+- 🕹️ **Jugabilidad:** correr, saltar, agacharse, apuntar en 8 direcciones, 7 armas, potenciadores, checkpoints y 3 vidas por partida.
+- 🗺️ **10 niveles** con ambientación y mecánica nueva cada uno, cada uno con su **jefe** (el final, de **3 fases**).
+- 👥 **Cooperativo local** para 2 jugadores, controles táctiles, pantalla completa, 10 logros, ranking local y secretos.
+- 🦀 **Rust + macroquad** compilado a WebAssembly: un solo binario `.wasm` con todo el arte, la música y la lógica; sin dependencias externas en runtime.
+
+### Inspiración y comunidad
+
+- **Fighting Force** (Core Design / Eidos, **PS1, 1997**) es la inspiración declarada: acción urbana, personajes con estilo propio y escenarios callejeros. Acá se toma ese ADN y se lo lleva a un **run & gun 2D** con universo, personajes, sprites, música y escenarios **100 % originales** (no se copió ningún recurso del juego original).
+- **Gentleman Game Jam**: competencia de la comunidad de **Alan / Gentleman Programming** ([gentlemanprogramming.com](https://gentlemanprogramming.com/)), con las consignas de `message.txt` (10 niveles, 3 vidas, 5 armas, 3 personajes, 10 jefes, etc.).
+- **EL GENTLEMAN** usa el personaje pixel art de *Save Developer Day* y la rosa neón de **gentlemanprogramming.com**, la marca de la comunidad.
+- Las **armas** son un homenaje a los nombres de *Call of Duty: Modern Warfare 2* (2009) — SCAR-H, ACR, FAMAS, STRIKER, INTERVENTION, RPG-7 — adaptadas a este juego; el lanzallamas es un guiño al clásico de la saga.
+
+---
+
+## 📸 Capturas
 
 | | |
 |---|---|
-| 🎮 **Jugá online** | https://paulortpo.github.io/gentle-force-borough-breakers/ |
-| 📦 **Repositorio** | https://github.com/paulortpo/gentle-force-borough-breakers |
-| 🦀 **Lenguaje** | Rust + [macroquad](https://macroquad.rs) (WebAssembly para navegador + binario nativo de escritorio) |
-| 🧠 **IA** | Pi + arnés Gentle (ODD) para el desarrollo; **Nano Banana 3 vía Gemini web** para las ilustraciones de fondo/retrato; música chiptune y SFX sintetizados proceduralmente en Rust |
-| ⏱️ **Tiempo de desarrollo** | Una sesión maratónica de jam |
+| ![Título](media/screenshots/01_title.png) **Título** — arte clave con los 3 capos | ![Selector](media/screenshots/02_character_select.png) **Selector de personajes** — 4 luchadores con poderes de marca |
+| ![Nivel 1](media/screenshots/03_level1_bronx.png) **Nivel 1 · El Bronx** | ![Jefe del Bronx](media/screenshots/04_boss_bronx.png) **Jefe · El Matón del Bronx** |
+| ![Nivel 8](media/screenshots/05_level8_lab.png) **Nivel 8 · Laboratorio Subterráneo** | ![Jefe final](media/screenshots/06_boss_kingpin.png) **Jefe final · El Rey del Sindicato** |
+| ![Nivel completado](media/screenshots/07_level_clear.png) **Nivel completado** | ![Victoria](media/screenshots/08_victory.png) **Pantalla de victoria** |
+| ![Ranking](media/screenshots/09_ranking.png) **Ranking local** | ![Logros](media/screenshots/10_achievements.png) **Logros** |
+| ![Cómo jugar](media/screenshots/11_how_to_play.png) **Cómo jugar** | ![Fondos IA](art/bg_fortress.png) **Nivel 10 · Torre del Sindicato** (arte IA) |
 
-## Cómo jugar
+---
 
-- **Mover:** A / D · **Apuntar:** W (arriba) / S (abajo) · **Saltar:** Espacio o K · **Disparar:** J (mantener)
-- En 1 jugador también funcionan las flechas. **Pausa:** Esc o P · **Silencio:** M · **Pantalla completa:** F11 o el botón de la esquina.
-- **Cooperativo local (2 jugadores):** J1 = A/D/W/S + J disparar + Espacio/K saltar · J2 = flechas + Enter disparar + Shift derecho / Num 0 saltar.
-- **Celular / tablet:** los botones táctiles aparecen solos (D-pad, SALTO, FUEGO, pausa).
-- **Código Konami** en el título: ↑ ↑ ↓ ↓ ← → ← → B A → desbloquea al personaje secreto **EL GENTLEMAN** y todos los niveles.
+## 📦 Entrega de la jam
 
-### Personajes (capos de la tecnología)
+| Campo | Detalle |
+|---|---|
+| **Nombre del videojuego** | Gentle Force: Borough Breakers |
+| **Enlace para jugar** | https://paulortpo.github.io/gentle-force-borough-breakers/ |
+| **Repositorio de GitHub** | https://github.com/paulortpo/gentle-force-borough-breakers |
+| **Tecnologías utilizadas** | **Rust** (edición 2021) + **macroquad 0.4** → **WebAssembly** (`wasm32-unknown-unknown`), bundle JS mínimo de miniquad (`web/mq_js_bundle.js`) con puente propio de `localStorage`, HTML/CSS estático para GitHub Pages. Sin frameworks de UI ni assets externos en runtime. |
+| **Herramientas de IA utilizadas** | **Pi + Gentle Shell / Gentle AI (ODD)** como arnés de desarrollo y orquestación; **Nano Banana 3 vía Gemini web** para las ilustraciones (arte clave, 10 fondos de nivel, 4 retratos y 4 sprites en juego). La música chiptune (13 pistas) y los 27 efectos de sonido son **síntesis procedural en Rust** (WAV generados en el arranque). |
+| **Tiempo de desarrollo** | Una sesión maratónica de jam (aprox. 3 horas de trabajo asistido). |
 
-| Personaje | Empresa | Poder de marca |
+---
+
+## ✅ Cumplimiento de consignas (punto por punto)
+
+### 1. Estilo de juego
+- **Run & gun 2D lateral** ✔ — cámara con scroll horizontal, 480×270 lógicos escalados con letterbox pixelado.
+- **Pixel art 8/16 bits** ✔ — sprites, HUD y fuente bitmap 5×7 procedurales; ilustraciones IA reducidas a 512×288 / 96 colores.
+- **Ambientación, personajes y universo originales** ✔ — capos de la tecnología de parodia + barrio del Sindicato del Asfalto; sin recursos de otros juegos.
+- **Jugable desde el navegador** ✔ — https://paulortpo.github.io/gentle-force-borough-breakers/ (WebAssembly, sin instalar nada).
+
+### 2. Personajes (mínimo 3)
+| Personaje | Empresa (color) | Atributos | Poder de marca | Apariencia |
+|---|---|---|---|---|
+| **EL BUSCADOR** | Google (azul/rojo/amarillo/verde) | HP 85 · vel. 172 · cadencia 1.15 | **Búsqueda en 4 colores**: la SCAR-H dispara 4 balas de colores en abanico | Campera blanca, camisa azul, anteojos |
+| **EL CORE** | Apple (blanco/plata/negro + arcoíris) | HP 120 · vel. 150 · recibe −25% daño | **Ecosistema cerrado**: invulnerabilidad y escudos más largos | Campera plateada, cuello alto negro, pelo gris |
+| **EL VERDE** | NVIDIA (verde neón / negro) | HP 100 · vel. 160 · daño 1.1 | **Trazado de rayos**: balas que rebotan 1 vez y +20% daño a jefes | Cuero negro, detalles verde neón |
+| **EL GENTLEMAN** 🔒 | Secreto (Konami) | HP 110 · +1 vida inicial | **Clean Code**: potenciadores ×2 | Personaje pixel art de gentlemanprogramming.com |
+
+- **Apariencia, atributos y habilidades diferentes** ✔ · **Animaciones** de movimiento, salto, disparo, daño y muerte ✔ (poses procedurales para los enemigos y el jefe; sprites IA para los jugadores con inclinación, rebote de carrera, agacharse y flash de daño).
+
+### 3. Mecánicas
+Correr ✔ · saltar ✔ · agacharse ✔ (y bajar de plataformas con abajo + salto) · **disparar en 8 direcciones** ✔ (arriba, diagonales, abajo en el aire, agachado) · plataformas y obstáculos ✔ (plataformas de un solo sentido, sólidas, móviles, cintas, púas, láseres, ácido, pozos) · sistema de colisiones AABB ✔ · **tres vidas por partida** ✔ · **invulnerabilidad temporal** al recibir daño ✔ (parpadeo) · **checkpoints** ✔ (banderas rosas).
+
+### 4. Armas y potenciadores
+| Arma | Categoría | Detalle |
 |---|---|---|
-| **EL BUSCADOR** | Google (azul, rojo, amarillo, verde) | *Búsqueda en 4 colores*: la SCAR-H dispara 4 balas de colores en abanico. |
-| **EL CORE** | Apple (blanco, plata, negro, arcoíris) | *Ecosistema cerrado*: recibe 25% menos daño, invulnerabilidad más larga y escudos +50%. |
-| **EL VERDE** | NVIDIA (verde neón / negro) | *Trazado de rayos*: sus balas rebotan una vez y hacen +20% de daño a jefes. |
-| **EL GENTLEMAN** | Secreto (Konami) | *Clean Code*: los potenciadores duran el doble y empieza con una vida extra. |
+| **SCAR-H** | Disparo convencional | Munición infinita; Google dispara 4 balas de colores |
+| **ACR** | Asalto rápido | Cadencia alta, 160 balas |
+| **FAMAS** | Disparo múltiple | Ráfaga de 3 proyectiles en abanico |
+| **STRIKER** | Disparo múltiple | Escopeta automática de 5 perdigones |
+| **INTERVENTION** | Láser | Rayo perforante que atraviesa enemigos |
+| **LANZALLAMAS** | Lanzallamas | Cono de fuego a corta distancia |
+| **RPG-7** | Lanzacohetes | Explosión en área (70 de daño) |
 
-### Armas (5 categorías, 7 armas inspiradas en *Call of Duty: Modern Warfare 2*)
+**Potenciadores** ✔ velocidad (+35% por 10 s), escudo/protección (8 s), vida extra (+1) y botiquín (+40 vida).
 
-- **SCAR-H** — disparo convencional, munición infinita.
-- **ACR** — asalto rápido (pickup).
-- **FAMAS** — ráfaga múltiple de 3 balas.
-- **STRIKER** — escopeta automática de 5 perdigones.
-- **INTERVENTION** — láser perforante.
-- **LANZALLAMAS** — fuego a corta distancia.
-- **RPG-7** — lanzacohetes explosivo.
+### 5. Los 10 niveles (Nueva York, una mecánica nueva por nivel)
+| # | Nivel | Ambientación | Desafío / mecánica nueva | Jefe |
+|---|---|---|---|---|
+| 1 | El Bronx | Calle del Bronx al atardecer, grafitis y bodegas | Introducción y combate básico | El Matón del Bronx |
+| 2 | Tejados del Barrio | Azoteas de noche con skyline y luna | Francotiradores en plataformas y pozos entre azoteas | El Francotirador |
+| 3 | Subway Fantasma | Estación de subway abandonada | Plataformas móviles sobre las vías | El Tren Fantasma |
+| 4 | Comisaría Blindada | Comisaría de noche con neones rojos/azules | Trampas de púas, láseres y torretas | Mechano-Warden |
+| 5 | Puente Atascado | Puente colgante al atardecer | Vehículos enemigos (motoqueros) | El Segador del Puente |
+| 6 | Invierno en la Ciudad | Calle nevada con luces navideñas | Superficies resbaladizas (hielo) | La Reina del Hielo |
+| 7 | Depósito del Puerto | Puerto industrial nocturno | Cintas transportadoras | El Aplastador |
+| 8 | Laboratorio Subterráneo | Laboratorio tóxico verde | Enemigos mutantes y charcos de ácido | Alfa Mutante |
+| 9 | Torre Cero-G | Antena sobre las nubes | Gravedad reducida | Guardián Cero-G |
+| 10 | Torre del Sindicato | Fortaleza roja bajo la tormenta | Combate definitivo | El Rey del Sindicato (3 fases) |
 
-Potenciadores: **velocidad**, **escudo** (protección), **vida extra** y **botiquín**. Rompé cajas para conseguirlos.
+### 6. Enemigos y jefes
+- **10 tipos de enemigos** con comportamientos distintos: matón (melee), fusilero (a distancia), francotirador (estacionario con mira láser), dron (volador), bombardero (granadas en arco), bruto (escudo frontal que bloquea balas), torreta (ráfagas), mutante (saltos), motoquero (vehículo) y kamikaze (explota). ✔ terrestres, voladores y a distancia.
+- **Un jefe al final de cada nivel** ✔ · **patrón distinto por jefe** ✔ (carga/salto/ondas, teletransporte entre percheos, embestidas de tren con rayos, ráfagas/misiles/láser bajo-alto, dashes con minas y sierras, lluvia de hielo y abanicos, pistones y sierras rebotantes, saltos con ácido e invocaciones, anillos/orbes/láser/espiral, y el final con **3 fases**: luchador → armadura mecánica → furia flotante). ✔
 
-### Los 10 niveles (Nueva York, de punta a punta)
+### 7. Interfaz y experiencia
+Pantalla de inicio ✔ · selector de personajes ✔ · instrucciones y controles ✔ · HUD con vidas, arma/munición, puntuación y nivel ✔ · menú de pausa ✔ · pantalla de Game Over ✔ · pantalla de victoria ✔ · ranking local de puntuaciones ✔ (top 10 en `localStorage`).
 
-| # | Nivel | Mecánica nueva | Jefe |
-|---|---|---|---|
-| 1 | El Bronx | Introducción y combate básico | El Matón del Bronx |
-| 2 | Tejados del Barrio | Francotiradores en las alturas y pozos entre azoteas | El Francotirador |
-| 3 | Subway Fantasma | Plataformas móviles sobre las vías | El Tren Fantasma |
-| 4 | Comisaría Blindada | Trampas de púas, láseres y torretas | Mechano-Warden |
-| 5 | Puente Atascado | Vehículos enemigos (motoqueros) | El Segador del Puente |
-| 6 | Invierno en la Ciudad | Superficies resbaladizas (hielo) | La Reina del Hielo |
-| 7 | Depósito del Puerto | Cintas transportadoras | El Aplastador |
-| 8 | Laboratorio Subterráneo | Enemigos mutantes y charcos de ácido | Alfa Mutante |
-| 9 | Torre Cero-G | Gravedad reducida | Guardián Cero-G |
-| 10 | Torre del Sindicato | Combate definitivo | El Rey del Sindicato (3 fases) |
+### 8. Sonido
+Música retro ✔ (13 pistas chiptune sintetizadas: una por nivel + tema de título + música de jefes + música del jefe final) · efectos para disparos, explosiones, saltos, daño, pickups, checkpoints, jefes ✔ · música especial para jefes ✔ · silenciar con **M** o el botón SONIDO ✔.
 
-- **10 tipos de enemigos**: matón, fusilero, francotirador, dron, bombardero, bruto con escudo, torreta, mutante, motoquero y kamikaze.
-- **10 jefes**, cada uno con patrón propio; el final tiene **3 fases** (luchador → armadura mecánica → furia flotante).
-- **3 vidas por partida**, invulnerabilidad temporal al recibir daño, checkpoints (banderas rosas), game over y ranking local.
-- **Secretos**: un grafiti **GENTLE** escondido por nivel (+500 puntos, logro al encontrar los 10).
-- **Extras**: cooperativo local, controles táctiles y responsive, pantalla completa, cajas destructibles, 10 logros, ranking local, cinemáticas de historia (intro por nivel + final), código Konami.
+### ⭐ Puntos extra
+- **Cooperativo local** ✔ (2 jugadores en el mismo teclado).
+- **Compatibilidad con dispositivos móviles** ✔ (controles táctiles en pantalla + canvas responsive).
+- **Escenarios destructibles** ✔ (cajas que sueltan armas y potenciadores).
+- **Secretos** ✔ (un grafiti **GENTLE** oculto por nivel, personaje secreto, nivel select desbloqueable).
+- **Sistema de logros** ✔ (10 logros con toasts y guardado).
+- **Cinemáticas e historia** ✔ (introducción por nivel, textos de historia y final).
+- **Código Konami** ✔ — `↑ ↑ ↓ ↓ ← → ← → B A` en el título: desbloquea a **EL GENTLEMAN** y los 10 niveles (+5000 puntos si ya estaba activo).
+- **Joystick** ✖ — no implementado en esta versión (pendiente).
+- **Niveles ocultos** ➖ — hay secretos y niveles desbloqueables, pero no un nivel oculto adicional.
 
-## Vista previa
+---
 
-| | |
-|---|---|
-| ![Título](art/title.png) | ![El Bronx](art/bg_bronx.png) |
-| Arte clave del título (Nano Banana 3) | Nivel 1: El Bronx |
-| ![Tejados](art/bg_rooftops.png) | ![Subway](art/bg_subway.png) |
-| Nivel 2: Tejados del Barrio | Nivel 3: Subway Fantasma |
+## 🕹️ Cómo jugar
 
-Las ilustraciones se generan con **Nano Banana 3** y se reducen a pixel art de 16 bits (512×288, 96 colores) con `scripts/process_art.py`.
+| Acción | Jugador 1 | Jugador 2 (coop) |
+|---|---|---|
+| Moverse | `A` / `D` (en 1 jugador también flechas) | `←` / `→` |
+| Apuntar arriba / abajo | `W` / `S` | `↑` / `↓` |
+| Saltar | `Espacio` o `K` (en 1 jugador también `Z`) | `Shift derecho` o `Num 0` |
+| Disparar (mantener) | `J` o `X` | `Enter` o `Num Enter` o `/` |
+| Agacharse / bajar de plataforma | `S` (+ salto) | `↓` (+ salto) |
+| Pausa | `Esc` o `P` | — |
+| Silenciar | `M` | — |
+| Pantalla completa | `F11` o botón en pantalla | — |
 
-**EL GENTLEMAN** usa el personaje pixel art de *Save Developer Day* y la rosa neón de [gentlemanprogramming.com](https://gentlemanprogramming.com/) (marca de la comunidad de Alan / Gentleman Programming).
+- **Celular/tablet:** aparecen botones táctiles (D-pad, SALTO, FUEGO, pausa) al primer toque.
+- **Teclas de prueba (debug):** `F6` salta al jefe, `F7` derrota al jefe, `F8` fuerza Game Over, `F9` desbloquea todo, `F10` muestra información de depuración.
 
-Los sprites en juego de los 3 capos también se generaron con Nano Banana 3 (vista lateral, fondo croma) y se recortan a 44 px de alto con `scripts/process_sprites.py`; EL GENTLEMAN usa el sprite pixel art original de gentlemanprogramming.com.
+### Secretos
+- Un **grafiti GENTLE** escondido en cada nivel (+500 puntos y logro al encontrar los 10).
+- **Código Konami** en el título: `↑ ↑ ↓ ↓ ← → ← → B A` → personaje secreto **EL GENTLEMAN** + todos los niveles.
+- **Rompé cajas** para conseguir armas y potenciadores; los **brutos** bloquean balas de frente (usá cohetes, láser o pegales por la espalda).
 
-## Tecnologías
+---
 
-- **Rust** (edición 2021) + **macroquad 0.4** (render 2D, audio, input, ventana).
-- **WebAssembly** (`wasm32-unknown-unknown`) con el bundle JS mínimo de miniquad (`web/mq_js_bundle.js`, ampliado con un puente de `localStorage` para ranking/progreso).
-- Render a un *render target* de 480×270 con escalado pixelado y letterbox (se ve nítido en cualquier pantalla).
-- **Sin assets de arte procedural externo**: personajes, enemigos, jefes, HUD, plataformas y fondos de respaldo se dibujan con rectángulos en tiempo real; la música chiptune (13 pistas) y los 27 efectos se sintetizan a WAV en el arranque.
-- **Ilustraciones IA**: arte clave del título, 10 fondos de nivel y 4 retratos de personaje generados con **Nano Banana 3** (Gemini web) y reducidos a paleta pixel art de 16 bits (512×288, 96 colores).
+## 🛠️ Cómo se hizo
 
-## Herramientas de IA utilizadas
+- **Motor:** Rust + [macroquad](https://macroquad.rs) 0.4. Render a un *render target* de 480×270 con `FilterMode::Nearest`, letterbox calculado por frame y cámara con seguimiento suave (y bloqueo de arena en jefes). Física a 60 Hz con acumulador de tiempo fijo.
+- **Sin assets externos en runtime:** personajes enemigos, jefes, ítems, plataformas, HUD, fuente 5×7 y fondos procedurales de respaldo se dibujan con rectángulos; la música y los SFX se sintetizan a WAV en el arranque y se reproducen con el módulo de audio de macroquad.
+- **Arte IA (Nano Banana 3):** arte clave del título, 10 fondos de nivel, 4 retratos de personaje y 4 sprites en juego. Se descargan desde Gemini web, se reducen a 512×288 con paleta de 96 colores (`scripts/process_art.py`) y los sprites con fondo croma se recortan a 44 px de alto (`scripts/process_sprites.py`). Todo queda embebido en el `.wasm` con `include_bytes!`.
+- **Persistencia:** ranking, logros, tags encontrados, nivel máximo desbloqueado, iniciales y ajuste de sonido en `localStorage` (en nativo, archivo `.sav`). Puente propio de `localStorage` en `web/mq_js_bundle.js` (sin wasm-bindgen).
+- **Tests:** 20 tests unitarios de integridad de datos (`cargo test`): niveles, jefes, armas, personajes, logros y ranking.
 
-- **Pi + Gentle Shell / Gentle AI (ODD)** como arnés de desarrollo y orquestación.
-- **Nano Banana 3 (Gemini web)** para las ilustraciones (arte clave, fondos y retratos), procesadas con un script propio de reducción de paleta.
-- Sin generadores externos de música: toda la banda sonora es síntesis procedural en Rust.
-
-## Estructura
+### Estructura
 
 ```
-Cargo.toml            Proyecto Rust (binario gentle-force)
-src/main.rs           Loop principal, render target 480x270 y letterbox
-src/game.rs           Motor: jugadores, armas, enemigos, balas, pickups, checkpoints, HUD
-src/bosses.rs         IA de los 10 jefes + arte pixel de jefes
-src/ui.rs             Pantallas: título, selector, niveles, ayuda, ranking, logros, pausa, game over, victoria
-src/gfx.rs            Sprites procedurales: personajes, enemigos, items, plataformas, peligros
-src/bg.rs             Temas y fondos (procedurales de respaldo + capa de ilustración IA)
-src/art.rs            Carga de las ilustraciones IA embebidas (PNG)
-src/audio.rs          Síntesis WAV: música chiptune por nivel, música de jefes, SFX
-src/data.rs           Personajes, armas, enemigos, jefes, 10 niveles, logros
-src/font.rs           Fuente bitmap 5x7
-src/util.rs           RNG determinista, colores, matemática
-art/                  Ilustraciones IA procesadas (PNG 512x288)
-web/                  index.html + bundle JS para la build web
-docs/                 Build estática publicada en GitHub Pages
-scripts/build-web.sh  Compila wasm y arma docs/
-scripts/process_art.py Reduce las ilustraciones a pixel art
+Cargo.toml              Proyecto Rust (binario gentle-force)
+src/main.rs             Loop principal, render target 480×270 y letterbox
+src/game.rs             Motor: jugadores, armas, enemigos, balas, pickups, checkpoints, HUD
+src/bosses.rs           IA de los 10 jefes + arte pixel de jefes
+src/ui.rs               Pantallas: título, selector, niveles, ayuda, ranking, logros, pausa, game over, victoria
+src/gfx.rs              Sprites procedurales: personajes, enemigos, items, plataformas, peligros
+src/bg.rs               Temas y fondos (capa de ilustración IA + respaldo procedural)
+src/art.rs              Carga de las ilustraciones IA embebidas (PNG)
+src/audio.rs            Síntesis WAV: música chiptune por nivel, música de jefes, SFX
+src/data.rs             Personajes, armas, enemigos, jefes, 10 niveles, logros
+src/font.rs             Fuente bitmap 5×7
+src/util.rs             RNG determinista, colores, matemática
+src/tests.rs            Tests de integridad de datos
+art/                    Ilustraciones IA procesadas + sprites (PNG)
+web/                    index.html + bundle JS (con puente de localStorage) para la build web
+docs/                   Build estática publicada en GitHub Pages
+media/                  Tráiler (GIF/WebP) y capturas del juego
+scripts/                build-web.sh, process_art.py, process_sprites.py, gem_take.sh, make_media.py, capture_server.py
+odd/tasks/              Documento de seguimiento ODD de la jam
 ```
 
-## Compilar y correr
+## 🚀 Compilar y correr
 
 Requisitos: [Rust](https://rustup.rs) y el target de WebAssembly (`rustup target add wasm32-unknown-unknown`).
 
 ```bash
-# Nativo (escritorio)
+# Web (navegador)
+bash scripts/build-web.sh            # compila wasm y arma docs/
+python -m http.server 8080 -d docs   # abrí http://localhost:8080
+
+# Escritorio (nativo)
 cargo run --release
 
-# Web (navegador)
-bash scripts/build-web.sh          # genera docs/game.wasm
-python -m http.server 8080 -d docs # abrí http://localhost:8080
+# Tests
+cargo test
 ```
 
-## Créditos
+> **Nota sobre el build nativo en Windows:** con el toolchain GNU de rustup el link pide `libimm32.a` (lo aporta un mingw-w64 completo o el toolchain MSVC de Visual Studio). La versión web no tiene esa dependencia y es la forma recomendada de jugar.
 
-- **Gentleman Game Jam** — comunidad de **Alan / Gentleman Programming**.
+## 🏆 Créditos
+
+- **Gentleman Game Jam** — comunidad de **Alan / Gentleman Programming** · [gentlemanprogramming.com](https://gentlemanprogramming.com/)
 - Inspiración: **Fighting Force** (Core Design / Eidos, PS1, 1997) y los clásicos run & gun de los 90.
+- **EL GENTLEMAN**: personaje pixel art de *Save Developer Day* y rosa neón de **gentlemanprogramming.com** (marca de la comunidad).
 - Armas: homenaje a los nombres de *Call of Duty: Modern Warfare 2* (2009), adaptadas a este juego; sin recursos originales de otros juegos.
-- Personajes de parodia inspirados en los colores de Google, Apple y NVIDIA; sin relación con las empresas reales ni con personas reales.
+- Capos de la tecnología: personajes de parodia inspirados en los colores de Google, Apple y NVIDIA; sin relación con las empresas reales ni con personas reales.
+- Desarrollo: **Pi + Gentle Shell / Gentle AI (ODD)**; ilustraciones con **Nano Banana 3** (Gemini web); pixel art, música y SFX procedurales en Rust.
+
+## 📄 Licencia
+
+[MIT](LICENSE) © 2025 paulortpo
