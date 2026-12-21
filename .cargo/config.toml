@@ -1,0 +1,3 @@
+# Local import library for imm32 (rustup's self-contained mingw does not ship libimm32.a)
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-L", "native-libs"]

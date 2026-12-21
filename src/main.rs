@@ -10,6 +10,9 @@ mod gfx;
 mod ui;
 mod util;
 
+#[cfg(test)]
+mod tests;
+
 use macroquad::prelude::*;
 
 use crate::audio::AudioEngine;

@@ -62,9 +62,16 @@ Potenciadores: **velocidad**, **escudo** (protección), **vida extra** y **botiq
 - **Secretos**: un grafiti **GENTLE** escondido por nivel (+500 puntos, logro al encontrar los 10).
 - **Extras**: cooperativo local, controles táctiles y responsive, pantalla completa, cajas destructibles, 10 logros, ranking local, cinemáticas de historia (intro por nivel + final), código Konami.
 
-## Capturas
+## Vista previa
 
-*(ver carpeta `docs/` una vez publicada la página, o jugá la versión online)*
+| | |
+|---|---|
+| ![Título](art/title.png) | ![El Bronx](art/bg_bronx.png) |
+| Arte clave del título (Nano Banana 3) | Nivel 1: El Bronx |
+| ![Tejados](art/bg_rooftops.png) | ![Subway](art/bg_subway.png) |
+| Nivel 2: Tejados del Barrio | Nivel 3: Subway Fantasma |
+
+Las ilustraciones se generan con **Nano Banana 3** y se reducen a pixel art de 16 bits (512×288, 96 colores) con `scripts/process_art.py`.
 
 ## Tecnologías
 

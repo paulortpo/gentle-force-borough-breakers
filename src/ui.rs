@@ -1018,10 +1018,11 @@ impl Game {
             } else {
                 "A/D MOVER · W/S APUNTAR · J DISPARAR · ESPACIO SALTAR"
             };
-            font::text_c(msg, 240.0, 238.0, rgba(0xF4F1FF, 0.9 * a), 1.0);
+            font::text_oc(msg, 240.0, 238.0, rgba(0xF4F1FF, 0.92 * a), rgba(0x05050E, 0.85 * a), 1.0);
         }
         if self.level_time < 5.0 && self.screen == Screen::Playing {
             let a = ((5.0 - self.level_time) / 1.2).clamp(0.0, 1.0);
+            font::text_wrap_c(self.level.intro, 241.0, bar_h + 9.0, 380.0, rgba(0x05050E, 0.8 * a), 1.0, 9.0);
             font::text_wrap_c(self.level.intro, 240.0, bar_h + 8.0, 380.0, rgba(0xFFD23F, a), 1.0, 9.0);
         }
     }

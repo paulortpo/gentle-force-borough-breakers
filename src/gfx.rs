@@ -573,8 +573,11 @@ pub fn draw_ground(level: &LevelDef, cam_x: f32, _t: f32) {
         let sw = (x1 - x0).round();
         draw_rectangle(sx, GY, sw, VIEW_H - GY, rgb(g.asphalt));
         draw_rectangle(sx, GY + 22.0, sw, VIEW_H - GY - 22.0, rgb(g.asphalt2));
+        // soft shadow under the backdrop so the playfield ground blends with the key art
+        draw_rectangle(sx, GY - 3.0, sw, 3.0, rgba(0x05050E, 0.25));
         draw_rectangle(sx, GY, sw, 9.0, rgb(g.sidewalk));
         draw_rectangle(sx, GY, sw, 1.0, rgba(0xFFFFFF, 0.25));
+        draw_rectangle(sx, GY + 8.0, sw, 1.0, rgba(0x000000, 0.25));
         draw_rectangle(sx, GY + 9.0, sw, 4.0, rgb(g.curb));
         draw_rectangle(sx, GY + 13.0, sw, 2.0, rgba(0x000000, 0.3));
 
