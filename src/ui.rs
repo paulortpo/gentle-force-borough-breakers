@@ -283,8 +283,13 @@ impl Game {
             let idx = self.ui_buttons.len();
             let focused = !locked && self.focus == idx;
 
+            let base_bg = if p1_sel { 0x2A2440 } else if p2_sel { 0x1A2A40 } else { 0x1D1D3D };
+            let card_bg = if locked { 0x1D1D3D } else { mix_hex(base_bg, cd.color, 0.14) };
             draw_rectangle(x + 2.0, y + 2.0, w, h, rgb(0x05050C));
-            draw_rectangle(x, y, w, h, if p1_sel { rgb(0x2A2440) } else if p2_sel { rgb(0x1A2A40) } else { rgb(0x1D1D3D) });
+            draw_rectangle(x, y, w, h, rgb(card_bg));
+            if !locked {
+                draw_rectangle(x, y, w, 3.0, rgb(cd.color));
+            }
             let border = if locked {
                 rgb(0x4A4A70)
             } else if focused {
@@ -301,9 +306,9 @@ impl Game {
             draw_rectangle_lines(x, y, w, h, 2.0, border);
 
             // preview window
-            draw_rectangle(x + 4.0, y + 4.0, w - 8.0, 62.0, rgb(0x15152C));
-            draw_rectangle(x + 4.0, y + 54.0, w - 8.0, 12.0, rgb(0x23234A));
-            draw_rectangle(x + 4.0, y + 4.0, w - 8.0, 2.0, rgba(0xFFFFFF, 0.12));
+            draw_rectangle(x + 4.0, y + 6.0, w - 8.0, 60.0, rgb(0x15152C));
+            draw_rectangle(x + 4.0, y + 56.0, w - 8.0, 10.0, rgb(if locked { 0x23234A } else { mix_hex(0x23234A, cd.color, 0.35) }));
+            draw_rectangle(x + 4.0, y + 6.0, w - 8.0, 2.0, rgba(0xFFFFFF, 0.12));
 
             if locked {
                 font::text_c("???", x + w * 0.5, y + 24.0, rgb(0x6A6A9A), 2.0);
@@ -311,7 +316,9 @@ impl Game {
                 font::text_wrap_c("ACTIVA EL CODIGO KONAMI EN EL TITULO PARA DESBLOQUEARLO.", x + w * 0.5, y + 92.0, 92.0, rgb(0xA7A3C9), 1.0, 9.0);
             } else {
                 if let Some(tex) = crate::art::portrait(i) {
-                    draw_texture_ex(&tex, x + 4.0, y + 4.0, WHITE, DrawTextureParams { source: Some(Rect::new(16.0, 0.0, 480.0, 288.0)), dest_size: Some(vec2(w - 8.0, 62.0)), ..Default::default() });
+                    draw_texture_ex(&tex, x + 4.0, y + 6.0, WHITE, DrawTextureParams { source: Some(Rect::new(16.0, 0.0, 480.0, 288.0)), dest_size: Some(vec2(w - 8.0, 60.0)), ..Default::default() });
+                    draw_rectangle(x + w - 46.0, y + 8.0, 40.0, 9.0, rgb(cd.color));
+                    font::text_c(cd.company, x + w - 26.0, y + 9.0, rgb(if cd.color == 0xE8E8F0 { 0x1D1D1F } else { 0x06121A }), 1.0);
                 } else {
                     let mut o = FighterOpts::default();
                     o.scale = 1.5;
@@ -320,7 +327,7 @@ impl Game {
                     draw_fighter(x + w * 0.5, y + 66.0, cd.id, &o);
                 }
                 font::text_c(cd.name, x + w * 0.5, y + 70.0, rgb(0xFFFFFF), 1.0);
-                font::text_c(cd.role, x + w * 0.5, y + 80.0, rgb(cd.color), 1.0);
+                font::text_c(cd.role, x + w * 0.5, y + 80.0, rgb(lighten_hex(cd.color, 0.25)), 1.0);
                 let stats = [
                     ("VEL", (cd.speed - 120.0) / 80.0),
                     ("RES", (cd.hp - 70.0) / 80.0),
@@ -784,7 +791,44 @@ impl Game {
                 alpha,
                 scale: 1.0,
             };
-            draw_fighter(p.x - cam, p.y, p.char_id, &o);
+            let mut drew_sprite = false;
+            if pose != POSE_DEAD && pose != POSE_HURT {
+                if let Some(tex) = crate::art::sprite(char_index(p.char_id)) {
+                    let sw = tex.width();
+                    let sh = tex.height().max(1.0);
+                    let target_h = if p.crouching { 29.0 } else { 41.0 };
+                    let target_w = sw * (target_h / sh);
+                    let bob = if pose == POSE_RUN {
+                        -(((self.time * 13.0 + p.id as f32 * 0.7).sin()).abs() * 1.6)
+                    } else if pose == POSE_IDLE {
+                        (p.anim_t * 3.0).sin() * 0.6
+                    } else {
+                        0.0
+                    };
+                    let dx = (p.x - cam - target_w * 0.5).round();
+                    let dy = (p.y - target_h + bob).round();
+                    draw_texture_ex(
+                        &tex,
+                        dx,
+                        dy,
+                        WHITE,
+                        DrawTextureParams { dest_size: Some(vec2(target_w.round(), target_h.round())), flip_x: p.facing < 0, ..Default::default() },
+                    );
+                    if p.hit_flash > 0.12 {
+                        draw_rectangle(dx, dy, target_w, target_h, rgba(0xFFFFFF, 0.55));
+                    }
+                    if p.muzzle > 0.0 {
+                        let mx = (p.x + p.aim.x * 16.0 - cam).round();
+                        let my = (p.y - (if p.crouching { 16.0 } else { 24.0 }) + p.aim.y * 10.0).round();
+                        draw_rectangle(mx - 2.0, my - 2.0, 5.0, 5.0, rgb(0xFFF3A0));
+                        draw_rectangle(mx - 1.0, my - 1.0, 3.0, 3.0, rgb(0xFFD23F));
+                    }
+                    drew_sprite = true;
+                }
+            }
+            if !drew_sprite {
+                draw_fighter(p.x - cam, p.y, p.char_id, &o);
+            }
             // shield bubble
             if p.shield > 0.0 && !p.dead {
                 draw_circle(p.x - cam, p.y - 18.0, 25.0, rgba(0x2DE2E6, 0.16));

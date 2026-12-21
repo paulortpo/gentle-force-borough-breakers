@@ -75,6 +75,8 @@ Las ilustraciones se generan con **Nano Banana 3** y se reducen a pixel art de 1
 
 **EL GENTLEMAN** usa el personaje pixel art de *Save Developer Day* y la rosa neón de [gentlemanprogramming.com](https://gentlemanprogramming.com/) (marca de la comunidad de Alan / Gentleman Programming).
 
+Los sprites en juego de los 3 capos también se generaron con Nano Banana 3 (vista lateral, fondo croma) y se recortan a 44 px de alto con `scripts/process_sprites.py`; EL GENTLEMAN usa el sprite pixel art original de gentlemanprogramming.com.
+
 ## Tecnologías
 
 - **Rust** (edición 2021) + **macroquad 0.4** (render 2D, audio, input, ventana).

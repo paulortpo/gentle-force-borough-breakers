@@ -54,3 +54,13 @@ pub fn portrait(char_idx: usize) -> Option<Texture2D> {
     };
     cached(key, bytes)
 }
+
+pub fn sprite(char_idx: usize) -> Option<Texture2D> {
+    let (key, bytes): (&'static str, &'static [u8]) = match char_idx {
+        0 => ("spr_google", include_bytes!("../art/spr_google.png")),
+        1 => ("spr_apple", include_bytes!("../art/spr_apple.png")),
+        2 => ("spr_nvidia", include_bytes!("../art/spr_nvidia.png")),
+        _ => ("spr_gentleman", include_bytes!("../art/spr_gentleman.png")),
+    };
+    cached(key, bytes)
+}

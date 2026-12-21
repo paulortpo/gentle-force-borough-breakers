@@ -100,3 +100,23 @@ impl View {
         ((sx - self.dx) / self.scale, (sy - self.dy) / self.scale)
     }
 }
+
+/// Blend two 0xRRGGBB colours (t=0 -> a, t=1 -> b).
+pub fn mix_hex(a: u32, b: u32, t: f32) -> u32 {
+    let t = clampf(t, 0.0, 1.0);
+    let ar = ((a >> 16) & 255) as f32;
+    let ag = ((a >> 8) & 255) as f32;
+    let ab = (a & 255) as f32;
+    let br = ((b >> 16) & 255) as f32;
+    let bg = ((b >> 8) & 255) as f32;
+    let bb = (b & 255) as f32;
+    let r = (ar + (br - ar) * t) as u32;
+    let g = (ag + (bg - ag) * t) as u32;
+    let bl = (ab + (bb - ab) * t) as u32;
+    (r << 16) | (g << 8) | bl
+}
+
+/// Lighten a 0xRRGGBB colour toward white by t (0..1).
+pub fn lighten_hex(c: u32, t: f32) -> u32 {
+    mix_hex(c, 0xFFFFFF, t)
+}
