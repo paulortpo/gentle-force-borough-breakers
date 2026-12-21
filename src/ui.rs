@@ -603,7 +603,7 @@ impl Game {
     // ============================================================ VICTORY
     fn draw_victory_ui(&mut self) {
         self.dim(0.82);
-        self.panel(54.0, 10.0, 372.0, 250.0);
+        self.panel(54.0, 6.0, 372.0, 258.0);
         font::text_oc("VICTORIA", 240.0, 18.0, rgb(0xFFD23F), rgb(0x3A1A00), 2.0);
         let y = font::text_wrap_c(STORY_ENDING, 240.0, 40.0, 330.0, rgb(0xF4F1FF), 1.0, 8.0);
         let stats = [
@@ -617,13 +617,13 @@ impl Game {
             font::text(k, 82.0, sy, rgb(0xA7A3C9), 1.0);
             font::text_r(v, 398.0, sy, rgb(0xFFD23F), 1.0);
         }
-        self.draw_initials_widget(y + 54.0);
+        self.draw_initials_widget(y + 66.0);
         let saved_label = if self.score_saved { "GUARDADO!" } else { "GUARDAR PUNTAJE" };
-        self.button(160.0, y + 116.0, 160.0, 18.0, saved_label, Action::SaveScore, true, self.score_saved);
+        self.button(160.0, y + 128.0, 160.0, 18.0, saved_label, Action::SaveScore, true, self.score_saved);
         if self.score_saved {
-            font::text_c(&format!("PUESTO #{} EN EL RANKING LOCAL", self.rank_pos.max(1)), 240.0, y + 140.0, rgb(0x6BFF6B), 1.0);
+            font::text_c(&format!("PUESTO #{} EN EL RANKING LOCAL", self.rank_pos.max(1)), 240.0, y + 152.0, rgb(0x6BFF6B), 1.0);
         }
-        self.button(140.0, y + 150.0, 200.0, 18.0, "MENU PRINCIPAL", Action::ToTitle, false, false);
+        self.button(140.0, y + 162.0, 200.0, 18.0, "MENU PRINCIPAL", Action::ToTitle, false, false);
     }
 
     // ============================================================ WORLD DRAW

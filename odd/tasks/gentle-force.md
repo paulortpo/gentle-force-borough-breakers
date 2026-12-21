@@ -43,3 +43,5 @@ Run & gun 2D pixel art para navegador y escritorio, escrito en Rust (macroquad �
 
 - L6 (arte IA, textual): "usa desde la web gemini para usar nano banana desde mi suscripcion y genera mejores imagenes para el videojuego mero resolucions e que puedes por que se puede ver mejro nano banana 3". Decisión: generar arte clave, 10 fondos y 4 retratos con Nano Banana 3 vía Gemini web (perfil compartido), reducir a 512x288/96 colores y embeber en el wasm.
 - L7 (delegación, textual): "repuerda que toda la imagen va por gemini por eso pasa eso a sub agentes adelante para que sea mas rapido ya deberiamos haciendo ams cosas y ese task no se actualiza vamos muy atras". Decisión: pipeline de imágenes restantes delegado a un subagente worker en background; el padre sigue con código/verificación/GitHub.
+
+- L8 (cierre): verificados en el sitio publicado (GitHub Pages): título con arte IA, Konami, selector con retratos IA + Gentleman del sitio, niveles 1/2/5/10, jefe del nivel 1 derrotado en juego real, Game Over con iniciales, Guardar puntaje, Ranking local persistente, Victoria tras derrotar al Rey del Sindicato, sprites IA en juego, 20 tests unitarios OK.
