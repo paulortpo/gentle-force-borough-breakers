@@ -73,6 +73,8 @@ Potenciadores: **velocidad**, **escudo** (protección), **vida extra** y **botiq
 
 Las ilustraciones se generan con **Nano Banana 3** y se reducen a pixel art de 16 bits (512×288, 96 colores) con `scripts/process_art.py`.
 
+**EL GENTLEMAN** usa el personaje pixel art de *Save Developer Day* y la rosa neón de [gentlemanprogramming.com](https://gentlemanprogramming.com/) (marca de la comunidad de Alan / Gentleman Programming).
+
 ## Tecnologías
 
 - **Rust** (edición 2021) + **macroquad 0.4** (render 2D, audio, input, ventana).
