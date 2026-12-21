@@ -441,9 +441,6 @@ impl Game {
         ] {
             ry = font::text_wrap(line, 248.0, ry, 210.0, muted, 1.0, 8.0) + 2.0;
         }
-        ry += 3.0;
-        font::text_wrap("10 NIVELES · 10 JEFES (EL FINAL CON 3 FASES) · COOP LOCAL PARA 2 · RANKING Y LOGROS GUARDADOS EN TU NAVEGADOR.", 248.0, ry, 210.0, rgb(0xFFD23F), 1.0, 8.0);
-
         self.button(180.0, 236.0, 120.0, 18.0, "VOLVER", Action::Back, false, false);
     }
 
