@@ -1,0 +1,5 @@
+/target/
+art/raw/
+*.sav
+*.log
+.DS_Store

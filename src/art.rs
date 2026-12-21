@@ -1,0 +1,56 @@
+// AI-generated key art (Nano Banana 3 via Gemini web), downscaled to crisp 16-bit PNGs and embedded.
+#![allow(dead_code)]
+
+use std::cell::RefCell;
+use std::collections::HashMap;
+
+use macroquad::prelude::*;
+
+use crate::data::ThemeId;
+
+thread_local! {
+    static CACHE: RefCell<HashMap<&'static str, Texture2D>> = RefCell::new(HashMap::new());
+}
+
+fn cached(key: &'static str, bytes: &'static [u8]) -> Option<Texture2D> {
+    CACHE.with(|c| {
+        let mut c = c.borrow_mut();
+        if let Some(t) = c.get(key) {
+            return Some(t.clone());
+        }
+        let t = Texture2D::from_file_with_format(bytes, None);
+        t.set_filter(FilterMode::Nearest);
+        c.insert(key, t.clone());
+        Some(t)
+    })
+}
+
+pub fn title() -> Option<Texture2D> {
+    cached("title", include_bytes!("../art/title.png"))
+}
+
+pub fn bg(theme: ThemeId) -> Option<Texture2D> {
+    let (key, bytes): (&'static str, &'static [u8]) = match theme {
+        ThemeId::Bronx => ("bg_bronx", include_bytes!("../art/bg_bronx.png")),
+        ThemeId::Rooftops => ("bg_rooftops", include_bytes!("../art/bg_rooftops.png")),
+        ThemeId::Subway => ("bg_subway", include_bytes!("../art/bg_subway.png")),
+        ThemeId::Precinct => ("bg_precinct", include_bytes!("../art/bg_precinct.png")),
+        ThemeId::Bridge => ("bg_bridge", include_bytes!("../art/bg_bridge.png")),
+        ThemeId::Winter => ("bg_winter", include_bytes!("../art/bg_winter.png")),
+        ThemeId::Warehouse => ("bg_warehouse", include_bytes!("../art/bg_warehouse.png")),
+        ThemeId::Lab => ("bg_lab", include_bytes!("../art/bg_lab.png")),
+        ThemeId::Tower => ("bg_tower", include_bytes!("../art/bg_tower.png")),
+        ThemeId::Fortress => ("bg_fortress", include_bytes!("../art/bg_fortress.png")),
+    };
+    cached(key, bytes)
+}
+
+pub fn portrait(char_idx: usize) -> Option<Texture2D> {
+    let (key, bytes): (&'static str, &'static [u8]) = match char_idx {
+        0 => ("port_google", include_bytes!("../art/port_google.png")),
+        1 => ("port_apple", include_bytes!("../art/port_apple.png")),
+        2 => ("port_nvidia", include_bytes!("../art/port_nvidia.png")),
+        _ => ("port_gentleman", include_bytes!("../art/port_gentleman.png")),
+    };
+    cached(key, bytes)
+}

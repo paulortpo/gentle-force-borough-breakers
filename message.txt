@@ -1,0 +1,131 @@
+# 🎮 Gentleman Game Jam: 10 niveles, 3 vidas
+
+¿Se acuerdan del Contra de Family? Bueno, hoy vamos a competir para ver quién es capaz de crear el mejor videojuego inspirado en esos clásicos de nuestra infancia.
+
+La idea es que todos partamos de las mismas consignas, pero que cada uno le dé su propia identidad.
+
+## 📋 Consignas obligatorias
+
+### 1. Estilo de juego
+- Videojuego 2D de desplazamiento lateral (Run & Gun).
+- Estética retro, pixel art de 8 o 16 bits.
+- Ambientación, personajes y universo originales.
+- Jugable desde el navegador.
+
+### 2. Personajes
+- Mínimo **3 personajes seleccionables**.
+- Cada personaje debe tener habilidades, atributos y apariencia diferentes.
+- Animaciones de movimiento, salto, disparo, daño y muerte.
+
+### 3. Mecánicas
+- Correr, saltar y agacharse.
+- Disparar en múltiples direcciones.
+- Plataformas y obstáculos.
+- Sistema de colisiones.
+- Tres vidas por partida.
+- Invulnerabilidad temporal al recibir daño.
+- Checkpoints.
+
+### 4. Armas y potenciadores
+Como mínimo, cinco tipos de armas:
+
+- 🔫 Disparo convencional.
+- 💥 Disparo múltiple.
+- ⚡ Láser.
+- 🔥 Lanzallamas.
+- 🚀 Lanzacohetes.
+
+Además, deberán existir potenciadores de velocidad, protección y vidas adicionales.
+
+### 5. Los 10 niveles
+
+Cada nivel debe tener una ambientación diferente y agregar alguna dificultad o mecánica nueva.
+
+| Nivel | Ambientación sugerida | Desafío |
+|---|---|---|
+| 1 | Selva | Introducción y combate básico |
+| 2 | Ciudad destruida | Enemigos desde edificios |
+| 3 | Cavernas | Plataformas móviles |
+| 4 | Base militar | Trampas y torretas |
+| 5 | Desierto | Vehículos enemigos |
+| 6 | Montaña nevada | Superficies resbaladizas |
+| 7 | Fábrica | Cintas transportadoras |
+| 8 | Laboratorio | Enemigos mutantes |
+| 9 | Nave espacial | Gravedad reducida |
+| 10 | Fortaleza final | Combate definitivo |
+
+Las ambientaciones son orientativas. ¡Sean creativos!
+
+### 6. Enemigos y jefes
+- Mínimo 8 tipos de enemigos con comportamientos diferentes.
+- Enemigos terrestres, voladores y a distancia.
+- **Un jefe al final de cada nivel.**
+- Cada jefe debe tener un patrón de ataque diferente.
+- El jefe final debe tener al menos tres fases.
+
+### 7. Interfaz y experiencia
+- Pantalla de inicio.
+- Selector de personajes.
+- Instrucciones y controles.
+- HUD con vidas, arma, puntuación y nivel.
+- Menú de pausa.
+- Pantalla de Game Over.
+- Pantalla de victoria.
+- Ranking local de puntuaciones.
+
+### 8. Sonido
+- Música de estilo retro.
+- Efectos de sonido para disparos, explosiones, saltos y daño.
+- Música especial para los jefes.
+- Posibilidad de silenciar el juego.
+
+## 🛠️ Reglas técnicas
+
+- Pueden utilizar cualquier lenguaje, framework o motor.
+- Pueden utilizar cualquier inteligencia artificial o agente de programación.
+- Pueden generar sus propios recursos gráficos y sonoros con IA.
+- No se permite descargar un juego terminado y modificarlo.
+- No se permite copiar personajes, mapas, música ni recursos originales de otros videojuegos.
+- El juego debe ser completamente funcional y poder terminarse.
+
+## ⭐ Puntos extra
+
+- Multijugador cooperativo local.
+- Compatibilidad con joystick.
+- Compatibilidad con dispositivos móviles.
+- Escenarios destructibles.
+- Secretos y niveles ocultos.
+- Sistema de logros.
+- Cinemáticas e historia.
+- Código Konami con alguna sorpresa original. 👀
+
+## 🏆 Criterios de evaluación
+
+| Criterio | Puntos |
+|---|---:|
+| Jugabilidad y diversión | 30 |
+| Cumplimiento de las consignas | 20 |
+| Creatividad y originalidad | 15 |
+| Diseño visual y animaciones | 15 |
+| Calidad técnica y rendimiento | 10 |
+| Música y efectos de sonido | 10 |
+| **Total** | **100** |
+
+## 📦 Entrega
+
+Cada participante deberá compartir:
+
+- Nombre del videojuego.
+- Enlace para jugar directamente desde el navegador.
+- Repositorio de GitHub.
+- Tecnologías utilizadas.
+- Herramientas de IA utilizadas.
+- Tiempo de desarrollo.
+
+---
+
+**Y recuerden algo: no estamos compitiendo para ver quién escribe más código, quién tiene la mejor IA o quién genera más tokens. Estamos compitiendo para ver quién es capaz de hacer el mejor VIDEOJUEGO.**
+
+Si lo juego, pierdo las tres vidas y quiero volver a empezar, hicieron las cosas bien.
+
+¡QUE EMPIECE LA COMPETENCIA! 🔥

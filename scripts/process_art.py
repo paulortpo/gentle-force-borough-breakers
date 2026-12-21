@@ -1,0 +1,44 @@
+"""Downscale AI-generated key art (Nano Banana 3 via Gemini web) into crisp 16-bit style PNGs for the game."""
+import os
+from PIL import Image
+
+RAW = "art/raw"
+OUT = "art"
+
+# (raw file, output png, width, height, palette colors)
+JOBS = [
+    ("title_raw.jpeg", "title.png", 512, 288, 128),
+    ("bg_bronx_raw.jpeg", "bg_bronx.png", 512, 288, 96),
+    ("bg_rooftops_raw.jpeg", "bg_rooftops.png", 512, 288, 96),
+    ("bg_subway_raw.jpeg", "bg_subway.png", 512, 288, 96),
+    ("bg_precinct_raw.jpeg", "bg_precinct.png", 512, 288, 96),
+    ("bg_bridge_raw.jpeg", "bg_bridge.png", 512, 288, 96),
+    ("bg_winter_raw.jpeg", "bg_winter.png", 512, 288, 96),
+    ("bg_warehouse_raw.jpeg", "bg_warehouse.png", 512, 288, 96),
+    ("bg_lab_raw.jpeg", "bg_lab.png", 512, 288, 96),
+    ("bg_tower_raw.jpeg", "bg_tower.png", 512, 288, 96),
+    ("bg_fortress_raw.jpeg", "bg_fortress.png", 512, 288, 96),
+    ("port_google_raw.jpeg", "port_google.png", 512, 288, 96),
+    ("port_apple_raw.jpeg", "port_apple.png", 512, 288, 96),
+    ("port_nvidia_raw.jpeg", "port_nvidia.png", 512, 288, 96),
+    ("port_gentleman_raw.jpeg", "port_gentleman.png", 512, 288, 96),
+]
+
+def process(src, dst, w, h, colors):
+    im = Image.open(src).convert("RGB")
+    im = im.resize((w, h), Image.LANCZOS)
+    q = im.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+    q.save(dst, optimize=True)
+    print(f"{dst}: {q.size[0]}x{q.size[1]}, {os.path.getsize(dst)//1024} KB")
+
+if __name__ == "__main__":
+    import sys
+    only = sys.argv[1] if len(sys.argv) > 1 else None
+    for raw, out, w, h, c in JOBS:
+        if only and only not in out:
+            continue
+        src = os.path.join(RAW, raw)
+        if os.path.exists(src):
+            process(src, os.path.join(OUT, out), w, h, c)
+        else:
+            print("pending", raw)

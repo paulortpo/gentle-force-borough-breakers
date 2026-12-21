@@ -1,0 +1,12 @@
+[package]
+name = "gentle-force"
+version = "0.1.0"
+edition = "2021"
+description = "Gentle Force: Borough Breakers — run & gun pixel art para la Gentleman Game Jam"
+
+[dependencies]
+macroquad = "0.4"
+
+[profile.release]
+opt-level = "s"
+lto = true
