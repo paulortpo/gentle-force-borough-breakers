@@ -212,6 +212,7 @@ pub enum Screen {
     Title,
     Levels,
     Select,
+    Story,
     Help,
     Ranking,
     Achievements,
@@ -229,6 +230,8 @@ pub enum Action {
     Play,
     GoLevels,
     GoSelect,
+    GoStory,
+    BeginRun,
     GoHelp,
     GoRanking,
     GoAchievements,
@@ -539,6 +542,14 @@ pub struct Pickup {
 }
 
 #[derive(Clone, Copy)]
+pub struct BarrelRt {
+    pub x: f32,
+    pub y: f32,
+    pub alive: bool,
+    pub flash: f32,
+}
+
+#[derive(Clone, Copy)]
 pub struct Crate {
     pub x: f32,
     pub y: f32,
@@ -608,6 +619,7 @@ pub struct Game {
     pub pick_p2: Option<usize>,
     pub select_turn: usize,
     pub start_level_idx: usize,
+    pub story_start: bool,
 
     // run
     pub run_coop: bool,
@@ -632,6 +644,7 @@ pub struct Game {
     pub bg: Bg,
     pub platforms: Vec<PlatformRt>,
     pub crates: Vec<Crate>,
+    pub barrels: Vec<BarrelRt>,
     pub checkpoints: Vec<CheckpointRt>,
     pub tag: TagRt,
     pub spawns_used: Vec<bool>,
@@ -699,6 +712,7 @@ impl Game {
             pick_p2: None,
             select_turn: 0,
             start_level_idx: 0,
+            story_start: false,
             run_coop: false,
             run_chars: [0, 1],
             score: 0,
@@ -719,6 +733,7 @@ impl Game {
             bg,
             platforms: Vec::new(),
             crates: Vec::new(),
+            barrels: Vec::new(),
             checkpoints: Vec::new(),
             tag: TagRt { x: 0.0, y: 0.0, taken: false },
             spawns_used: Vec::new(),
@@ -808,6 +823,10 @@ impl Game {
         self.crates.clear();
         for c in &self.level.crates {
             self.crates.push(Crate { x: c.x, y: GY, drop: c.drop, alive: true, flash: 0.0 });
+        }
+        self.barrels.clear();
+        for x in &self.level.barrels {
+            self.barrels.push(BarrelRt { x: *x, y: GY, alive: true, flash: 0.0 });
         }
         self.checkpoints.clear();
         for x in &self.level.checkpoints {
@@ -1020,7 +1039,7 @@ impl Game {
 
     pub fn sync_music(&mut self, audio: &mut AudioEngine) {
         let wanted: Option<MusicId> = match self.screen {
-            Screen::Title | Screen::Levels | Screen::Select | Screen::Help | Screen::Ranking | Screen::Achievements | Screen::Credits => Some(MusicId::Title),
+            Screen::Title | Screen::Levels | Screen::Select | Screen::Story | Screen::Help | Screen::Ranking | Screen::Achievements | Screen::Credits => Some(MusicId::Title),
             Screen::Playing => {
                 if self.boss_active {
                     Some(self.level.boss_music)
@@ -2302,6 +2321,28 @@ impl Game {
                 self.break_crate(ci, audio);
             }
         }
+        for bi in 0..self.barrels.len() {
+            let (bx, by, alive) = {
+                let b = &self.barrels[bi];
+                (b.x, b.y - 10.0, b.alive)
+            };
+            if alive && dist(x, y, bx, by) < radius + 6.0 {
+                self.explode_barrel(bi, audio);
+            }
+        }
+    }
+
+    /// Red barrel: explodes, hurts players nearby, damages enemies/boss/crates and chains to nearby barrels.
+    pub fn explode_barrel(&mut self, bi: usize, audio: &AudioEngine) {
+        if bi >= self.barrels.len() || !self.barrels[bi].alive {
+            return;
+        }
+        let (bx, by) = (self.barrels[bi].x, self.barrels[bi].y);
+        self.barrels[bi].alive = false;
+        self.score += 25;
+        self.float_text(bx, by - 26.0, "+25", 0xFFD23F);
+        self.explode_player(bx, by - 10.0, 46.0, 34.0, audio);
+        self.explode_eb(bx, by - 10.0, 42.0, 12.0, audio);
     }
 
     pub fn damage_boss(&mut self, dmg: f32, from_x: f32, flame: bool, audio: &AudioEngine) {
@@ -2400,6 +2441,23 @@ impl Game {
                             if !b.pierce {
                                 remove = true;
                             }
+                        }
+                        break;
+                    }
+                }
+            }
+
+            // explosive barrels
+            if !remove {
+                for bi in 0..self.barrels.len() {
+                    let (bx, by, alive) = {
+                        let b = &self.barrels[bi];
+                        (b.x, b.y, b.alive)
+                    };
+                    if alive && (b.x - bx).abs() < 11.0 && b.y > by - 22.0 && b.y < by + 2.0 {
+                        self.explode_barrel(bi, audio);
+                        if !b.pierce {
+                            remove = true;
                         }
                         break;
                     }
@@ -2811,8 +2869,8 @@ impl Game {
                 self.tag.taken = true;
                 self.score += 500;
                 self.level_tags += 1;
-                self.float_text(tx + 18.0, ty - 4.0, "+500 TAG SECRETO", 0x2DE2E6);
-                self.toast("GRAFITI SECRETO GENTLE ENCONTRADO", 0x2DE2E6);
+                self.float_text(tx + 18.0, ty - 4.0, "+500 MARCA GENTLE", 0x2DE2E6);
+                self.toast("MARCA GENTLE DE LA RESISTENCIA ENCONTRADA", 0x2DE2E6);
                 audio.sfx("tag");
                 if self.level_index < 10 && !self.save.tags[self.level_index] {
                     self.save.tags[self.level_index] = true;

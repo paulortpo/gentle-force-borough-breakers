@@ -29,6 +29,10 @@ impl Game {
                 self.draw_menu_bg();
                 self.draw_select_ui();
             }
+            Screen::Story => {
+                self.draw_menu_bg();
+                self.draw_story_ui();
+            }
             Screen::Help => {
                 self.draw_menu_bg();
                 self.draw_help_ui();
@@ -191,7 +195,7 @@ impl Game {
         let step = if has_art { 19.0 } else { 19.0 };
         self.button(lx, y0, bw, 17.0, "JUGAR", Action::Play, true, false);
         self.button(lx, y0 + step, bw, 17.0, "NIVELES", Action::GoLevels, false, false);
-        self.button(lx, y0 + step * 2.0, bw, 17.0, "PERSONAJES", Action::GoSelect, false, false);
+        self.button(lx, y0 + step * 2.0, bw, 17.0, "HISTORIA", Action::GoStory, false, false);
         self.button(lx, y0 + step * 3.0, bw, 17.0, "COMO JUGAR", Action::GoHelp, false, false);
         self.button(rx, y0, bw, 17.0, "RANKING", Action::GoRanking, false, false);
         self.button(rx, y0 + step, bw, 17.0, "LOGROS", Action::GoAchievements, false, false);
@@ -208,6 +212,19 @@ impl Game {
         if self.flash_screen > 0.0 {
             draw_rectangle(0.0, 0.0, VIEW_W, VIEW_H, rgba(0xFFFFFF, self.flash_screen));
         }
+    }
+
+    // ============================================================ STORY
+    fn draw_story_ui(&mut self) {
+        self.panel(22.0, 6.0, 436.0, 258.0);
+        font::text_oc("LA HISTORIA", 240.0, 14.0, rgb(0xFFD23F), rgb(0x1A0B2E), 2.0);
+        font::text_wrap(STORY_TEXT, 38.0, 36.0, 404.0, rgb(0xE8E4FF), 1.0, 8.0);
+        if self.story_start {
+            self.button(120.0, 212.0, 240.0, 18.0, "A LA CALLE!", Action::BeginRun, true, false);
+        } else {
+            self.button(120.0, 212.0, 240.0, 18.0, "ELEGIR PERSONAJE", Action::GoSelect, true, false);
+        }
+        self.button(180.0, 234.0, 120.0, 18.0, "VOLVER", Action::Back, false, false);
     }
 
     // ============================================================ LEVEL SELECT
@@ -417,8 +434,8 @@ impl Game {
         font::text("CONSEJOS", 18.0, y, cyan, 1.0);
         y += 10.0;
         for line in [
-            "ROMPE CAJAS PARA ARMAS Y POTENCIADORES.",
-            "BUSCA EL GRAFITI SECRETO GENTLE EN CADA NIVEL: +500.",
+            "ROMPE CAJAS PARA ARMAS Y POTENCIADORES; LOS BARRILES ROJOS EXPLOTAN EN CADENA.",
+            "LAS MARCAS GENTLE SON DE LA RESISTENCIA: HAY 10 Y REVELAN GENTLE HQ (+500).",
             "BRUTOS: EL ESCUDO BLOQUEA BALAS DE FRENTE. USA COHETES O LASER.",
             "LAS BANDERAS ROSAS SON CHECKPOINTS.",
         ] {
@@ -443,12 +460,7 @@ impl Game {
         ry += 3.0;
         font::text("PERSONAJES", 248.0, ry, cyan, 1.0);
         ry += 10.0;
-        for line in [
-            "EL BUSCADOR (GOOGLE): SU SCAR-H DISPARA 4 BALAS DE COLORES EN ABANICO.",
-            "EL CORE (APPLE): RECIBE 25% MENOS DANO, INVULNERABILIDAD Y ESCUDOS MAS LARGOS.",
-            "EL VERDE (NVIDIA): BALAS QUE REBOTAN Y +20% DE DANO A JEFES.",
-            "EL GENTLEMAN (SECRETO): POTENCIADORES X2 Y +1 VIDA INICIAL.",
-        ] {
+        for line in LORE_CHARS {
             ry = font::text_wrap(line, 248.0, ry, 210.0, muted, 1.0, 8.0) + 2.0;
         }
         self.button(180.0, 236.0, 120.0, 18.0, "VOLVER", Action::Back, false, false);
@@ -662,6 +674,22 @@ impl Game {
         }
         if !self.tag.taken {
             draw_tag(self.tag.x - cam, self.tag.y, self.time);
+        }
+        for b in &self.barrels {
+            if b.alive && b.x - cam > -20.0 && b.x - cam < VIEW_W + 20.0 {
+                let bx = (b.x - cam - 7.0).round();
+                let by = (b.y - 20.0).round();
+                draw_rectangle(bx, by, 14.0, 20.0, rgb(0x5A1410));
+                draw_rectangle(bx + 1.0, by + 1.0, 12.0, 18.0, rgb(0xC62828));
+                draw_rectangle(bx + 1.0, by + 4.0, 12.0, 2.0, rgb(0x7A1A14));
+                draw_rectangle(bx + 1.0, by + 14.0, 12.0, 2.0, rgb(0x7A1A14));
+                draw_rectangle(bx + 4.0, by + 8.0, 6.0, 5.0, rgb(0xFFD23F));
+                draw_rectangle(bx + 5.0, by + 9.0, 4.0, 3.0, rgb(0x1A1A1A));
+                draw_rectangle(bx + 2.0, by + 2.0, 2.0, 6.0, rgba(0xFFFFFF, 0.25));
+                if (self.time * 5.0 + b.x).sin() > 0.75 {
+                    draw_rectangle(bx + 10.0, by + 2.0, 2.0, 2.0, rgb(0xFFF3A0));
+                }
+            }
         }
         for c in &self.crates {
             if c.alive && c.x - cam > -20.0 && c.x - cam < VIEW_W + 20.0 {
@@ -1358,9 +1386,23 @@ impl Game {
             Action::StartRun => {
                 if let Some(p1) = self.pick_p1 {
                     let p2 = self.pick_p2.unwrap_or(1);
+                    let _ = (p1, p2);
                     if !self.coop || self.pick_p2.is_some() {
-                        self.start_run(0, [p1, p2], self.coop, audio);
+                        self.story_start = true;
+                        self.set_screen(Screen::Story);
+                        audio.sfx("select");
                     }
+                }
+            }
+            Action::GoStory => {
+                self.story_start = false;
+                self.set_screen(Screen::Story);
+                audio.sfx("select");
+            }
+            Action::BeginRun => {
+                if let Some(p1) = self.pick_p1 {
+                    let p2 = self.pick_p2.unwrap_or(1);
+                    self.start_run(0, [p1, p2], self.coop, audio);
                 }
             }
             Action::Resume => {
