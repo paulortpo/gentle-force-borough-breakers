@@ -38,6 +38,50 @@ fn store_set(key: &str, val: &str) {
     unsafe { gf_storage_set(key.as_ptr(), key.len(), val.as_ptr(), val.len()); }
 }
 
+#[cfg(target_arch = "wasm32")]
+#[link(wasm_import_module = "env")]
+extern "C" {
+    fn gf_pad_axis(pad: i32, axis: i32) -> f32;
+    fn gf_pad_button(pad: i32, btn: i32) -> i32;
+}
+
+/// Left-stick / trigger axis of gamepad `pad` (0.0 when unavailable).
+pub fn pad_axis(pad: usize, axis: usize) -> f32 {
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsafe { gf_pad_axis(pad as i32, axis as i32) }
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = (pad, axis);
+        0.0
+    }
+}
+
+/// Whether button `btn` of gamepad `pad` is pressed (false when unavailable).
+pub fn pad_button(pad: usize, btn: usize) -> bool {
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsafe { gf_pad_button(pad as i32, btn as i32) != 0 }
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = (pad, btn);
+        false
+    }
+}
+
+/// Bitmask of buttons 0..16 currently held on gamepad `pad` (for menu navigation).
+pub fn pad_mask(pad: usize) -> u32 {
+    let mut m = 0u32;
+    for b in 0..16 {
+        if pad_button(pad, b) {
+            m |= 1 << b;
+        }
+    }
+    m
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 fn store_get(key: &str) -> Option<String> {
     std::fs::read_to_string(format!("{}.sav", key)).ok()
@@ -627,6 +671,9 @@ pub struct Game {
 
     // misc
     pub debug_on: bool,
+    pub pad_jump_prev: [bool; 2],
+    pub pad_start_prev: bool,
+    pub pad_mask_prev: u32,
     pub rng: Rng,
     pub rng_ui: Rng,
 }
@@ -703,6 +750,9 @@ impl Game {
             name_edit_cd: 0.0,
             konami_idx: 0,
             debug_on: false,
+            pad_jump_prev: [false, false],
+            pad_start_prev: false,
+            pad_mask_prev: 0,
             rng: Rng::new(1337),
             rng_ui: Rng::new(4242),
         }
@@ -807,7 +857,7 @@ impl Game {
     }
 
     // ============================================================ INPUT
-    pub fn read_input(&self, pi: usize) -> InputState {
+    pub fn read_input(&mut self, pi: usize) -> InputState {
         let coop = self.players.len() > 1;
         let k = |codes: &[KeyCode]| -> bool { codes.iter().any(|c| is_key_down(*c)) };
         let kp = |codes: &[KeyCode]| -> bool { codes.iter().any(|c| is_key_pressed(*c)) };
@@ -850,6 +900,22 @@ impl Game {
             st.jump_pressed = kp(&[KeyCode::RightShift, KeyCode::Kp0]);
             st.shoot = k(&[KeyCode::Enter, KeyCode::KpEnter, KeyCode::Slash]);
         }
+        // gamepad (pad index = player index; Web Gamepad API bridge)
+        let ax = pad_axis(pi, 0);
+        let ay = pad_axis(pi, 1);
+        st.left |= ax < -0.35 || pad_button(pi, 14);
+        st.right |= ax > 0.35 || pad_button(pi, 15);
+        st.up |= ay < -0.35 || pad_button(pi, 12);
+        st.down |= ay > 0.35 || pad_button(pi, 13);
+        st.shoot |= pad_button(pi, 2) || pad_button(pi, 7) || pad_button(pi, 5);
+        let pj = pad_button(pi, 0);
+        if pj {
+            st.jump_down = true;
+            if !self.pad_jump_prev[pi.min(1)] {
+                st.jump_pressed = true;
+            }
+        }
+        self.pad_jump_prev[pi.min(1)] = pj;
         st
     }
 
@@ -978,6 +1044,7 @@ impl Game {
         if self.screen == Screen::Playing {
             self.screen = Screen::Paused;
             self.focus = 0;
+            self.pad_mask_prev = pad_mask(0);
         }
     }
 
@@ -989,10 +1056,13 @@ impl Game {
 
     // ============================================================ PLAYING UPDATE
     fn update_playing(&mut self, dt: f32, audio: &mut AudioEngine) {
-        if is_key_pressed(KeyCode::Escape) || is_key_pressed(KeyCode::P) {
+        let pad_start = pad_button(0, 9);
+        if is_key_pressed(KeyCode::Escape) || is_key_pressed(KeyCode::P) || (pad_start && !self.pad_start_prev) {
+            self.pad_start_prev = pad_start;
             self.pause(audio);
             return;
         }
+        self.pad_start_prev = pad_start;
         // ---- debug / test keys (undocumented, handy for checking every screen fast) ----
         if is_key_pressed(KeyCode::F6) {
             let tx = self.level.boss_trigger_x() + 30.0;

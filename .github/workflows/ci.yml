@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  wasm-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Build WebAssembly
+        run: cargo build --release --target wasm32-unknown-unknown
+      - name: Assemble static site
+        run: bash scripts/build-web.sh
+      - name: Type-check tests
+        run: cargo check --tests --target wasm32-unknown-unknown

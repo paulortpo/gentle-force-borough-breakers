@@ -388,6 +388,7 @@ impl Game {
             "P2 MOVER: FLECHAS · APUNTAR: ARRIBA/ABAJO",
             "P2 SALTAR: SHIFT DER./NUM 0 · DISPARAR: ENTER/NUM ENTER",
             "PAUSA: ESC/P · SILENCIO: M · EN 1 JUGADOR SIRVEN LAS FLECHAS",
+            "JOYSTICK: STICK/CRUCETA MOVER, A SALTAR, X/RT DISPARAR, START PAUSA (1 PAD POR JUGADOR).",
             "EN CELULAR APARECEN BOTONES TACTILES.",
         ] {
             y = font::text_wrap(line, 18.0, y, 208.0, muted, 1.0, 8.0) + 2.0;
@@ -1102,7 +1103,34 @@ impl Game {
 
     // ============================================================ MENU UPDATE / POINTER / ACTIONS
     pub fn update_menu(&mut self, _dt: f32, audio: &mut AudioEngine) {
+        let pm = crate::game::pad_mask(0);
+        let pad_pressed = pm & !self.pad_mask_prev;
+        self.pad_mask_prev = pm;
         if self.screen == Screen::GameOver || self.screen == Screen::Victory {
+            if pad_pressed & (1 << 14) != 0 {
+                self.initial_slot = (self.initial_slot + 2) % 3;
+                audio.sfx("menu");
+            }
+            if pad_pressed & (1 << 15) != 0 {
+                self.initial_slot = (self.initial_slot + 1) % 3;
+                audio.sfx("menu");
+            }
+            if pad_pressed & (1 << 12) != 0 {
+                self.cycle_initial(self.initial_slot, 1);
+                audio.sfx("menu");
+            }
+            if pad_pressed & (1 << 13) != 0 {
+                self.cycle_initial(self.initial_slot, -1);
+                audio.sfx("menu");
+            }
+            if pad_pressed & 1 != 0 {
+                self.activate(Action::SaveScore, audio);
+                return;
+            }
+            if pad_pressed & 2 != 0 {
+                self.activate(Action::ToTitle, audio);
+                return;
+            }
             if is_key_pressed(KeyCode::Left) {
                 self.initial_slot = (self.initial_slot + 2) % 3;
                 audio.sfx("menu");
@@ -1129,7 +1157,7 @@ impl Game {
             }
             return;
         }
-        if self.screen == Screen::Paused && (is_key_pressed(KeyCode::Escape) || is_key_pressed(KeyCode::P)) {
+        if self.screen == Screen::Paused && (is_key_pressed(KeyCode::Escape) || is_key_pressed(KeyCode::P) || pad_pressed & (1 << 9) != 0) {
             self.resume(audio);
             return;
         }
@@ -1140,20 +1168,22 @@ impl Game {
         if self.focus >= count {
             self.focus = 0;
         }
-        if is_key_pressed(KeyCode::Down) || is_key_pressed(KeyCode::Right) || is_key_pressed(KeyCode::Tab) {
+        let pad_next = pad_pressed & ((1 << 13) | (1 << 15)) != 0;
+        let pad_prev = pad_pressed & ((1 << 12) | (1 << 14)) != 0;
+        if is_key_pressed(KeyCode::Down) || is_key_pressed(KeyCode::Right) || is_key_pressed(KeyCode::Tab) || pad_next {
             self.focus = (self.focus + 1) % count;
             audio.sfx("menu");
         }
-        if is_key_pressed(KeyCode::Up) || is_key_pressed(KeyCode::Left) {
+        if is_key_pressed(KeyCode::Up) || is_key_pressed(KeyCode::Left) || pad_prev {
             self.focus = (self.focus + count - 1) % count;
             audio.sfx("menu");
         }
-        if is_key_pressed(KeyCode::Enter) || is_key_pressed(KeyCode::Space) {
+        if is_key_pressed(KeyCode::Enter) || is_key_pressed(KeyCode::Space) || pad_pressed & 1 != 0 {
             let act = self.ui_buttons[self.focus.min(count - 1)].1;
             self.activate(act, audio);
             return;
         }
-        if is_key_pressed(KeyCode::Escape) && matches!(self.screen, Screen::Levels | Screen::Select | Screen::Help | Screen::Ranking | Screen::Achievements | Screen::Credits) {
+        if (is_key_pressed(KeyCode::Escape) || pad_pressed & 2 != 0) && matches!(self.screen, Screen::Levels | Screen::Select | Screen::Help | Screen::Ranking | Screen::Achievements | Screen::Credits) {
             self.activate(Action::Back, audio);
         }
     }

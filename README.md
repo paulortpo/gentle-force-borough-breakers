@@ -132,7 +132,7 @@ Música retro ✔ (13 pistas chiptune sintetizadas: una por nivel + tema de tít
 - **Sistema de logros** ✔ (10 logros con toasts y guardado).
 - **Cinemáticas e historia** ✔ (introducción por nivel, textos de historia y final).
 - **Código Konami** ✔ — `↑ ↑ ↓ ↓ ← → ← → B A` en el título: desbloquea a **EL GENTLEMAN** y los 10 niveles (+5000 puntos si ya estaba activo).
-- **Joystick** ✖ — no implementado en esta versión (pendiente).
+- **Joystick** ✔ — gamepads vía Web Gamepad API: stick o cruceta para moverse y apuntar, `A` saltar, `X`/`RT` disparar, `Start` pausa; en menús cruceta + `A`/`B`; un pad por jugador (hasta 2 pads).
 - **Niveles ocultos** ➖ — hay secretos y niveles desbloqueables, pero no un nivel oculto adicional.
 
 ---
@@ -150,6 +150,7 @@ Música retro ✔ (13 pistas chiptune sintetizadas: una por nivel + tema de tít
 | Silenciar | `M` | — |
 | Pantalla completa | `F11` o botón en pantalla | — |
 
+- **Joystick (gamepad):** pad 1 = Jugador 1, pad 2 = Jugador 2. Stick izquierdo o cruceta para moverse/apuntar, `A` saltar, `X` (o `RT`/`RB`) disparar, `Start` pausa. En menús: cruceta para elegir, `A` confirmar, `B` volver.
 - **Celular/tablet:** aparecen botones táctiles (D-pad, SALTO, FUEGO, pausa) al primer toque.
 - **Teclas de prueba (debug):** `F6` salta al jefe, `F7` derrota al jefe, `F8` fuerza Game Over, `F9` desbloquea todo, `F10` muestra información de depuración.
 
@@ -189,8 +190,15 @@ web/                    index.html + bundle JS (con puente de localStorage) para
 docs/                   Build estática publicada en GitHub Pages
 media/                  Tráiler (GIF/WebP) y capturas del juego
 scripts/                build-web.sh, process_art.py, process_sprites.py, gem_take.sh, make_media.py, capture_server.py
+native-libs/            Stub de imm32 + config de link para el build nativo con el toolchain GNU
+.github/workflows/      CI: compila el .wasm en cada push
 odd/tasks/              Documento de seguimiento ODD de la jam
 ```
+
+## 📥 Descargas
+
+- **Jugar online:** https://paulortpo.github.io/gentle-force-borough-breakers/
+- **GitHub Releases:** https://github.com/paulortpo/gentle-force-borough-breakers/releases — incluye `gentle-force-windows.exe` (nativo) y `gentle-force-web.zip` (build web para servir localmente).
 
 ## 🚀 Compilar y correr
 
@@ -202,13 +210,14 @@ bash scripts/build-web.sh            # compila wasm y arma docs/
 python -m http.server 8080 -d docs   # abrí http://localhost:8080
 
 # Escritorio (nativo)
+cargo build --release   # genera target/release/gentle-force.exe
 cargo run --release
 
 # Tests
 cargo test
 ```
 
-> **Nota sobre el build nativo en Windows:** con el toolchain GNU de rustup el link pide `libimm32.a` (lo aporta un mingw-w64 completo o el toolchain MSVC de Visual Studio). La versión web no tiene esa dependencia y es la forma recomendada de jugar.
+> **Build nativo en Windows:** el repo incluye `native-libs/libimm32.a` (stub de las funciones IME que pide `winapi`, no usadas por el juego) y `.cargo/config.toml` con `-L native-libs`, para que el toolchain GNU de rustup enlace sin necesidad de un mingw-w64 completo. Verificado: genera `gentle-force.exe` (4 MB) y corre en escritorio con ventana 1280×720. La versión web no necesita nada de esto.
 
 ## 🏆 Créditos
 

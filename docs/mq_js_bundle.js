@@ -21,3 +21,24 @@ importObject.env.gf_storage_set = function (keyPtr, keyLen, valPtr, valLen) {
     window.localStorage.setItem(key, val);
   } catch (e) {}
 };
+
+// ---- Gentle Force custom env imports: Web Gamepad API bridge ----
+importObject.env.gf_pad_axis = function (pad, axis) {
+  try {
+    var pads = navigator.getGamepads ? navigator.getGamepads() : null;
+    var g = pads ? pads[pad] : null;
+    if (!g || !g.axes) return 0;
+    var v = g.axes[axis];
+    return (typeof v === 'number' && isFinite(v)) ? v : 0;
+  } catch (e) { return 0; }
+};
+importObject.env.gf_pad_button = function (pad, btn) {
+  try {
+    var pads = navigator.getGamepads ? navigator.getGamepads() : null;
+    var g = pads ? pads[pad] : null;
+    if (!g || !g.buttons) return 0;
+    var b = g.buttons[btn];
+    if (!b) return 0;
+    return (b.pressed || b.value > 0.5) ? 1 : 0;
+  } catch (e) { return 0; }
+};
