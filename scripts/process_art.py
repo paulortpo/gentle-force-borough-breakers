@@ -22,6 +22,16 @@ JOBS = [
     ("port_apple_raw.jpeg", "port_apple.png", 512, 288, 96),
     ("port_nvidia_raw.jpeg", "port_nvidia.png", 512, 288, 96),
     ("port_gentleman_raw.jpeg", "port_gentleman.png", 512, 288, 96),
+    ("boss_mook_raw.jpeg", "boss_mook.png", 512, 288, 96),
+    ("boss_sniper_raw.jpeg", "boss_sniper.png", 512, 288, 96),
+    ("boss_train_raw.jpeg", "boss_train.png", 512, 288, 96),
+    ("boss_mech_raw.jpeg", "boss_mech.png", 512, 288, 96),
+    ("boss_reaper_raw.jpeg", "boss_reaper.png", 512, 288, 96),
+    ("boss_frost_raw.jpeg", "boss_frost.png", 512, 288, 96),
+    ("boss_crusher_raw.jpeg", "boss_crusher.png", 512, 288, 96),
+    ("boss_mutant_raw.jpeg", "boss_mutant.png", 512, 288, 96),
+    ("boss_warden_raw.jpeg", "boss_warden.png", 512, 288, 96),
+    ("boss_kingpin_raw.jpeg", "boss_kingpin.png", 512, 288, 96),
 ]
 
 def process(src, dst, w, h, colors):

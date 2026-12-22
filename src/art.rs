@@ -64,3 +64,20 @@ pub fn sprite(char_idx: usize) -> Option<Texture2D> {
     };
     cached(key, bytes)
 }
+
+pub fn boss_splash(kind: crate::data::BossKind) -> Option<Texture2D> {
+    use crate::data::BossKind::*;
+    let (key, bytes): (&'static str, &'static [u8]) = match kind {
+        Mook => ("boss_mook", include_bytes!("../art/boss_mook.png")),
+        Sniper => ("boss_sniper", include_bytes!("../art/boss_sniper.png")),
+        Train => ("boss_train", include_bytes!("../art/boss_train.png")),
+        Mech => ("boss_mech", include_bytes!("../art/boss_mech.png")),
+        Reaper => ("boss_reaper", include_bytes!("../art/boss_reaper.png")),
+        Frost => ("boss_frost", include_bytes!("../art/boss_frost.png")),
+        Crusher => ("boss_crusher", include_bytes!("../art/boss_crusher.png")),
+        Mutant => ("boss_mutant", include_bytes!("../art/boss_mutant.png")),
+        Warden => ("boss_warden", include_bytes!("../art/boss_warden.png")),
+        Kingpin => ("boss_kingpin", include_bytes!("../art/boss_kingpin.png")),
+    };
+    cached(key, bytes)
+}

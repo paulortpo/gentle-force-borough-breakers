@@ -38,6 +38,16 @@ El **Sindicato del Asfalto** tomó los cinco distritos de Nueva York: cobra peaj
 - **EL GENTLEMAN** usa el personaje pixel art de *Save Developer Day* y la rosa neón de **gentlemanprogramming.com**, la marca de la comunidad.
 - Las **armas** son un homenaje a los nombres de *Call of Duty: Modern Warfare 2* (2009) — SCAR-H, ACR, FAMAS, STRIKER, INTERVENTION, RPG-7 — adaptadas a este juego; el lanzallamas es un guiño al clásico de la saga.
 
+### 📖 La historia (lore)
+
+- **La ciudad:** Nueva York vive de la calle — grafitis, talleres, música y código abierto — hasta que **el Sindicato del Asfalto** empezó a comprar manzanas y cobrar peaje.
+- **El Sindicato:** controla el subway, compró la comisaría, llenó el puerto y levantó su torre en el centro. Su jefe, **el Rey del Asfalto**, quiere una ciudad sin calle: sin grafitis, sin vecinos, sin resistencia.
+- **La resistencia GENTLE:** el nombre viene de *Los Gentle*, un viejo crew de grafiteros que marcaba las paredes para señalar refugios. Hoy es una red de vecinos, artistas y programadores. Su fundador, **EL GENTLEMAN**, desapareció cuando el Sindicato tomó la torre; dejó su lema: *código limpio, calle limpia*.
+- **Las marcas GENTLE:** hay una escondida en cada nivel. Quien encuentre las 10 descubre dónde está **GENTLE HQ**, el refugio de la resistencia (nivel secreto).
+- **Los tres capos:** el Sindicato les cortó las búsquedas, los dispositivos y las gráficas. **EL BUSCADOR**, **EL CORE** y **EL VERDE** salen a recuperarlos… y a romper el asfalto.
+
+La historia completa se lee en **HISTORIA** (menú principal) y como prólogo antes de arrancar la campaña; cada nivel tiene su propia introducción y el final tiene epílogo.
+
 ---
 
 ## 📸 Capturas
@@ -49,7 +59,8 @@ El **Sindicato del Asfalto** tomó los cinco distritos de Nueva York: cobra peaj
 | ![Nivel 8](media/screenshots/05_level8_lab.png) **Nivel 8 · Laboratorio Subterráneo** | ![Jefe final](media/screenshots/06_boss_kingpin.png) **Jefe final · El Rey del Sindicato** |
 | ![Nivel completado](media/screenshots/07_level_clear.png) **Nivel completado** | ![Victoria](media/screenshots/08_victory.png) **Pantalla de victoria** |
 | ![Ranking](media/screenshots/09_ranking.png) **Ranking local** | ![Logros](media/screenshots/10_achievements.png) **Logros** |
-| ![Cómo jugar](media/screenshots/11_how_to_play.png) **Cómo jugar** | ![Fondos IA](art/bg_fortress.png) **Nivel 10 · Torre del Sindicato** (arte IA) |
+| ![Cómo jugar](media/screenshots/11_how_to_play.png) **Cómo jugar** | ![Historia](media/screenshots/12_story.png) **La historia (lore)** |
+| ![Fondos IA](art/bg_fortress.png) **Nivel 10 · Torre del Sindicato** (arte IA) | ![Jefe final](art/boss_kingpin.png) **Carta de jefe** (arte IA) |
 
 ### Galería de los 10 niveles (fondos con Nano Banana 3)
 
@@ -90,7 +101,7 @@ El **Sindicato del Asfalto** tomó los cinco distritos de Nueva York: cobra peaj
 | **EL BUSCADOR** | Google (azul/rojo/amarillo/verde) | HP 85 · vel. 172 · cadencia 1.15 | **Búsqueda en 4 colores**: la SCAR-H dispara 4 balas de colores en abanico | Campera blanca, camisa azul, anteojos |
 | **EL CORE** | Apple (blanco/plata/negro + arcoíris) | HP 120 · vel. 150 · recibe −25% daño | **Ecosistema cerrado**: invulnerabilidad y escudos más largos | Campera plateada, cuello alto negro, pelo gris |
 | **EL VERDE** | NVIDIA (verde neón / negro) | HP 100 · vel. 160 · daño 1.1 | **Trazado de rayos**: balas que rebotan 1 vez y +20% daño a jefes | Cuero negro, detalles verde neón |
-| **EL GENTLEMAN** 🔒 | Secreto (Konami) | HP 110 · +1 vida inicial | **Clean Code**: potenciadores ×2 | Personaje pixel art de gentlemanprogramming.com |
+| **EL GENTLEMAN** 🔒 | Secreto · líder de la resistencia GENTLE (Konami o 10 marcas) | HP 110 · +1 vida inicial | **Clean Code**: potenciadores ×2 | Personaje pixel art de gentlemanprogramming.com |
 
 - **Apariencia, atributos y habilidades diferentes** ✔ · **Animaciones** de movimiento, salto, disparo, daño y muerte ✔ (poses procedurales para los enemigos y el jefe; sprites IA para los jugadores con inclinación, rebote de carrera, agacharse y flash de daño).
 
@@ -123,7 +134,7 @@ Correr ✔ · saltar ✔ · agacharse ✔ (y bajar de plataformas con abajo + sa
 | 8 | Laboratorio Subterráneo | Laboratorio tóxico verde | Enemigos mutantes y charcos de ácido | Alfa Mutante |
 | 9 | Torre Cero-G | Antena sobre las nubes | Gravedad reducida | Guardián Cero-G |
 | 10 | Torre del Sindicato | Fortaleza roja bajo la tormenta | Combate definitivo | El Rey del Sindicato (3 fases) |
-| ★ | **GENTLE HQ** (secreto) | Azotea neón de la torre | Nivel oculto: mezcla de enemigos y láseres | Guardián Cero-G |
+| ★ | **GENTLE HQ** (secreto) | Refugio de la resistencia en la azotea | Nivel oculto: mezcla de enemigos y láseres | Guardián Cero-G |
 
 ### 6. Enemigos y jefes
 - **10 tipos de enemigos** con comportamientos distintos: matón (melee), fusilero (a distancia), francotirador (estacionario con mira láser), dron (volador), bombardero (granadas en arco), bruto (escudo frontal que bloquea balas), torreta (ráfagas), mutante (saltos), motoquero (vehículo) y kamikaze (explota). ✔ terrestres, voladores y a distancia.
@@ -138,13 +149,13 @@ Música retro ✔ (13 pistas chiptune sintetizadas: una por nivel + tema de tít
 ### ⭐ Puntos extra
 - **Cooperativo local** ✔ (2 jugadores en el mismo teclado).
 - **Compatibilidad con dispositivos móviles** ✔ (controles táctiles en pantalla + canvas responsive).
-- **Escenarios destructibles** ✔ (cajas que sueltan armas y potenciadores).
-- **Secretos** ✔ (un grafiti **GENTLE** oculto por nivel, personaje secreto, nivel select desbloqueable).
+- **Escenarios destructibles e interacción con objetos** ✔ (cajas que sueltan armas y potenciadores; **barriles rojos** que explotan en cadena y dañan a enemigos y jefes).
+- **Secretos** ✔ (una **marca GENTLE** de la resistencia oculta por nivel, personaje secreto, nivel secreto GENTLE HQ).
 - **Sistema de logros** ✔ (10 logros con toasts y guardado).
 - **Cinemáticas e historia** ✔ (introducción por nivel, textos de historia y final).
 - **Código Konami** ✔ — `↑ ↑ ↓ ↓ ← → ← → B A` en el título: desbloquea a **EL GENTLEMAN** y los 10 niveles (+5000 puntos si ya estaba activo).
 - **Joystick** ✔ — gamepads vía Web Gamepad API: stick o cruceta para moverse y apuntar, `A` saltar, `X`/`RT` disparar, `Start` pausa; en menús cruceta + `A`/`B`; un pad por jugador (hasta 2 pads).
-- **Niveles ocultos** ✔ — **NIVEL SECRETO: GENTLE HQ · LA ROSA NEÓN** (azotea neón, jefe Guardián Cero-G), desbloqueable al encontrar los 10 grafitis GENTLE o con el código Konami; se juega desde SELECCIÓN DE NIVEL.
+- **Niveles ocultos** ✔ — **NIVEL SECRETO: GENTLE HQ** (el refugio de la resistencia en la azotea de la torre, jefe Guardián Cero-G), desbloqueable al encontrar las 10 marcas GENTLE o con el código Konami; se juega desde SELECCIÓN DE NIVEL.
 
 ---
 
@@ -163,12 +174,12 @@ Música retro ✔ (13 pistas chiptune sintetizadas: una por nivel + tema de tít
 
 - **Joystick (gamepad):** pad 1 = Jugador 1, pad 2 = Jugador 2. Stick izquierdo o cruceta para moverse/apuntar, `A` saltar, `X` (o `RT`/`RB`) disparar, `Start` pausa. En menús: cruceta para elegir, `A` confirmar, `B` volver.
 - **Celular/tablet:** aparecen botones táctiles (D-pad, SALTO, FUEGO, pausa) al primer toque.
-- **Teclas de prueba (debug):** `F6` salta al jefe, `F7` derrota al jefe, `F8` fuerza Game Over, `F9` desbloquea todo, `F10` muestra información de depuración.
+- **Teclas de prueba (debug):** `F4` mata al jugador (probar respawn), `F5` daña al jefe un 20% (probar fases), `F6` salta al jefe, `F7` derrota al jefe, `F8` fuerza Game Over, `F9` desbloquea todo, `F10` muestra información de depuración.
 
 ### Secretos
-- Un **grafiti GENTLE** escondido en cada nivel (+500 puntos y logro al encontrar los 10).
+- Una **marca GENTLE** (de la resistencia) escondida en cada nivel (+500 puntos y logro al encontrar las 10).
 - **Código Konami** en el título: `↑ ↑ ↓ ↓ ← → ← → B A` → personaje secreto **EL GENTLEMAN** + todos los niveles.
-- **Nivel secreto GENTLE HQ**: aparece en SELECCIÓN DE NIVEL al encontrar los 10 grafitis GENTLE (o con Konami).
+- **Nivel secreto GENTLE HQ**: aparece en SELECCIÓN DE NIVEL al encontrar las 10 marcas GENTLE (o con Konami).
 - **Rompé cajas** para conseguir armas y potenciadores; los **brutos** bloquean balas de frente (usá cohetes, láser o pegales por la espalda).
 
 ---

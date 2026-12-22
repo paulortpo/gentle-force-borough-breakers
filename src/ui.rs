@@ -997,16 +997,31 @@ impl Game {
             }
         }
 
-        // boss intro banner
+        // boss intro splash: AI portrait card + name banner
         if self.boss_intro > 0.0 {
             if let Some(b) = &self.boss {
-                let a = (self.boss_intro / 2.4).clamp(0.0, 1.0);
-                draw_rectangle(0.0, 92.0, VIEW_W, 46.0, rgba(0x05050E, 0.82 * a.min(1.0)));
-                draw_rectangle(0.0, 92.0, VIEW_W, 2.0, rgba(0xFF3D5A, a));
-                draw_rectangle(0.0, 136.0, VIEW_W, 2.0, rgba(0xFF3D5A, a));
-                font::text_oc("JEFE", 240.0, 96.0, rgb(0xFF3D5A), rgb(0x000000), 1.0);
-                font::text_oc(b.name, 240.0, 108.0, rgb(0xFFD23F), rgb(0x1A0B2E), 2.0);
-                font::text_c(b.title, 240.0, 128.0, rgb(0x2DE2E6), 1.0);
+                let a = (self.boss_intro / 0.45).clamp(0.0, 1.0);
+                draw_rectangle(0.0, 0.0, VIEW_W, VIEW_H, rgba(0x05050E, 0.60 * a));
+                if let Some(tex) = crate::art::boss_splash(b.kind) {
+                    let cx = 136.0;
+                    let cy = 20.0;
+                    draw_rectangle(cx - 5.0, cy - 5.0, 218.0, 127.0, rgba(0x05050C, 0.94 * a));
+                    draw_rectangle_lines(cx - 5.0, cy - 5.0, 218.0, 127.0, 2.0, rgba(0xFF3D5A, a));
+                    draw_texture_ex(&tex, cx, cy, rgba(0xFFFFFF, a), DrawTextureParams { dest_size: Some(vec2(208.0, 117.0)), ..Default::default() });
+                    draw_rectangle(0.0, 150.0, VIEW_W, 44.0, rgba(0x05050E, 0.72 * a));
+                    draw_rectangle(0.0, 150.0, VIEW_W, 2.0, rgba(0xFF3D5A, a));
+                    draw_rectangle(0.0, 192.0, VIEW_W, 2.0, rgba(0xFF3D5A, a));
+                    font::text_oc("JEFE", 240.0, 154.0, rgb(0xFF3D5A), rgb(0x000000), 1.0);
+                    font::text_oc(b.name, 240.0, 165.0, rgb(0xFFD23F), rgb(0x1A0B2E), 2.0);
+                    font::text_c(b.title, 240.0, 183.0, rgb(0x2DE2E6), 1.0);
+                } else {
+                    draw_rectangle(0.0, 92.0, VIEW_W, 46.0, rgba(0x05050E, 0.82 * a));
+                    draw_rectangle(0.0, 92.0, VIEW_W, 2.0, rgba(0xFF3D5A, a));
+                    draw_rectangle(0.0, 136.0, VIEW_W, 2.0, rgba(0xFF3D5A, a));
+                    font::text_oc("JEFE", 240.0, 96.0, rgb(0xFF3D5A), rgb(0x000000), 1.0);
+                    font::text_oc(b.name, 240.0, 108.0, rgb(0xFFD23F), rgb(0x1A0B2E), 2.0);
+                    font::text_c(b.title, 240.0, 128.0, rgb(0x2DE2E6), 1.0);
+                }
             }
         }
     }
