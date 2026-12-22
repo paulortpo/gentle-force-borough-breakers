@@ -26,7 +26,7 @@
 
 El **Sindicato del Asfalto** tomó los cinco distritos de Nueva York: cobra peaje en el Bronx, controla el subway, compró la comisaría y puso su torre en el centro. Tres **capos de la tecnología** —con los colores de Google, Apple y NVIDIA— salen a recuperar la ciudad manzana por manzana… y un cuarto personaje secreto, **EL GENTLEMAN**, se suma si conocés el código Konami.
 
-- 🕹️ **Jugabilidad:** correr, saltar, agacharse, apuntar en 8 direcciones (con sprites propios apuntando arriba), **15 armas**, potenciadores, checkpoints y 3 vidas por partida.
+- 🕹️ **Jugabilidad:** correr, saltar, agacharse, apuntar en 8 direcciones (con sprites propios IA para apuntar arriba, en diagonal y en vertical), **15 armas**, potenciadores, checkpoints y 3 vidas por partida.
 - 🗺️ **10 niveles** con ambientación y mecánica nueva cada uno, cada uno con su **jefe** (el final, de **3 fases**).
 - 👥 **Cooperativo local** para 2 jugadores, controles táctiles, pantalla completa, 10 logros, ranking local y secretos.
 - 🦀 **Rust + macroquad** compilado a WebAssembly: un solo binario `.wasm` con todo el arte, la música y la lógica; sin dependencias externas en runtime.
@@ -60,19 +60,11 @@ La historia se cuenta en **5 láminas ilustradas y animadas** (HISTORIA en el me
 | ![Nivel completado](media/screenshots/07_level_clear.png) **Nivel completado** — medalla, rango, estrellas y confeti | ![Victoria](media/screenshots/08_victory.png) **Pantalla de victoria** |
 | ![Ranking](media/screenshots/09_ranking.png) **Ranking local** — podio animado | ![Logros](media/screenshots/10_achievements.png) **Logros** — tarjetas con iconos IA |
 | ![Cómo jugar](media/screenshots/11_how_to_play.png) **Cómo jugar** — guía ilustrada (5 páginas) | ![Arsenal](media/screenshots/15_help_arsenal.png) **Guía · Arsenal MW2 (15 armas)** |
-| ![Héroes](media/screenshots/16_help_heroes.png) **Guía · Personajes** | ![Historia](media/screenshots/12_story.png) **Historia ilustrada y animada** |
-| ![Iniciales](media/screenshots/13_story_callsign.png) **Elegí cómo te llamamos** | ![Apuntar arriba](media/screenshots/14_aim_up.png) **Sprites propios al apuntar arriba** |
-| ![Niveles](media/screenshots/17_level_select.png) **Selección de nivel** — páginas con vista previa del fondo | ![Créditos](media/screenshots/18_credits.png) **Créditos** — scroll con arte e info |
+| ![Historia](media/screenshots/12_story.png) **Historia ilustrada y animada** | ![Héroes](media/screenshots/16_help_heroes.png) **Guía · Personajes** |
+| ![Iniciales](media/screenshots/13_story_callsign.png) **Elegí cómo te llamamos** | ![Apuntar en diagonal](media/screenshots/14_aim_up.png) **Apuntar en diagonal — sprite y balas en diagonal** |
+| ![Apuntar arriba](media/screenshots/19_aim_vertical.png) **Apuntar arriba en vertical — sprite y balas verticales** | ![Créditos](media/screenshots/18_credits.png) **Créditos** — scroll con arte e info |
+| ![Niveles](media/screenshots/17_level_select.png) **Selección de nivel** — páginas con vista previa del fondo | ![Héroes](media/screenshots/16_help_heroes.png) **Guía · Personajes** |
 
----|---|
-| ![Título](media/screenshots/01_title.png) **Título** — arte clave con los 3 capos | ![Selector](media/screenshots/02_character_select.png) **Selector de personajes** — 4 luchadores con poderes de marca |
-| ![Nivel 1](media/screenshots/03_level1_bronx.png) **Nivel 1 · El Bronx** | ![Jefe del Bronx](media/screenshots/04_boss_bronx.png) **Jefe · El Matón del Bronx** |
-| ![Nivel 8](media/screenshots/05_level8_lab.png) **Nivel 8 · Laboratorio Subterráneo** | ![Jefe final](media/screenshots/06_boss_kingpin.png) **Jefe final · El Rey del Sindicato** |
-| ![Nivel completado](media/screenshots/07_level_clear.png) **Nivel completado** | ![Victoria](media/screenshots/08_victory.png) **Pantalla de victoria** |
-| ![Ranking](media/screenshots/09_ranking.png) **Ranking local** | ![Logros](media/screenshots/10_achievements.png) **Logros** |
-| ![Cómo jugar](media/screenshots/11_how_to_play.png) **Cómo jugar** | ![Historia](media/screenshots/12_story.png) **Historia ilustrada (lámina 1)** |
-| ![Iniciales](media/screenshots/13_story_callsign.png) **Elegí cómo te llamamos** | ![Apuntar arriba](media/screenshots/14_aim_up.png) **Apuntar arriba o en diagonal** |
-| ![Fondos IA](art/bg_fortress.png) **Nivel 10 · Torre del Sindicato** (arte IA) | ![Jefe final](art/boss_kingpin.png) **Carta de jefe** (arte IA) |
 
 ### Galería de los 10 niveles (fondos con Nano Banana 3)
 
@@ -222,7 +214,7 @@ Música retro ✔ (13 pistas chiptune sintetizadas: una por nivel + tema de tít
 
 - **Motor:** Rust + [macroquad](https://macroquad.rs) 0.4. Render a un *render target* de 480×270 con `FilterMode::Nearest`, letterbox calculado por frame y cámara con seguimiento suave (y bloqueo de arena en jefes). Física a 60 Hz con acumulador de tiempo fijo.
 - **Sin assets externos en runtime:** personajes enemigos, jefes, ítems, plataformas, HUD, fuente 5×7 y fondos procedurales de respaldo se dibujan con rectángulos; la música y los SFX se sintetizan a WAV en el arranque y se reproducen con el módulo de audio de macroquad.
-- **Arte IA (Nano Banana 3, todo desde Gemini web):** arte clave del título, 10 fondos de nivel, 4 retratos de personaje, **5 láminas de historia**, 4 sprites de los héroes + **4 sprites apuntando arriba**, **10 sprites de jefes**, **10 sprites de enemigos**, 4 retratos para el HUD, **15 iconos de armas**, **4 ilustraciones de la guía**, **12 iconos de logros**, banner de ranking, **barril explosivo** y **5 iconos de objetos** (botiquín, botas, escudo, vida, caja). Los fondos e ilustraciones se reducen a 512×288 con paleta de 96 colores (`scripts/process_art.py`); los sprites con fondo croma verde se recortan y cuantizan a su altura de juego (`scripts/cut_sprite.py` para piezas únicas, `scripts/cut_sheet.py` para hojas de sprites en cuadrícula). Todo queda embebido en el `.wasm` con `include_bytes!`.
+- **Arte IA (Nano Banana 3, todo desde Gemini web):** arte clave del título, 10 fondos de nivel, 4 retratos de personaje, **5 láminas de historia**, 4 sprites de los héroes + **4 sprites apuntando en diagonal** + **4 sprites apuntando en vertical**, **10 sprites de jefes**, **10 sprites de enemigos**, 4 retratos para el HUD, **15 iconos de armas**, **4 ilustraciones de la guía**, **12 iconos de logros**, banner de ranking, **barril explosivo** y **5 iconos de objetos** (botiquín, botas, escudo, vida, caja). Los fondos e ilustraciones se reducen a 512×288 con paleta de 96 colores (`scripts/process_art.py`); los sprites con fondo croma verde se recortan y cuantizan a su altura de juego (`scripts/cut_sprite.py` para piezas únicas, `scripts/cut_sheet.py` para hojas de sprites en cuadrícula). Todo queda embebido en el `.wasm` con `include_bytes!`.
 - **Persistencia:** ranking, logros, tags encontrados, nivel máximo desbloqueado, iniciales y ajuste de sonido en `localStorage` (en nativo, archivo `.sav`). Puente propio de `localStorage` en `web/mq_js_bundle.js` (sin wasm-bindgen).
 - **Tests:** 21 tests unitarios de integridad de datos (`cargo test`): niveles, jefes, 15 armas, personajes, logros y ranking.
 

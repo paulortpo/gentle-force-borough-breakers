@@ -76,6 +76,16 @@ pub fn sprite_up(char_idx: usize) -> Option<Texture2D> {
     cached(key, bytes)
 }
 
+pub fn sprite_up2(char_idx: usize) -> Option<Texture2D> {
+    let (key, bytes): (&'static str, &'static [u8]) = match char_idx {
+        0 => ("spr_google_up2", include_bytes!("../art/spr_google_up2.png")),
+        1 => ("spr_apple_up2", include_bytes!("../art/spr_apple_up2.png")),
+        2 => ("spr_nvidia_up2", include_bytes!("../art/spr_nvidia_up2.png")),
+        _ => ("spr_gentleman_up2", include_bytes!("../art/spr_gentleman_up2.png")),
+    };
+    cached(key, bytes)
+}
+
 pub fn boss_splash(kind: crate::data::BossKind) -> Option<Texture2D> {
     use crate::data::BossKind::*;
     let (key, bytes): (&'static str, &'static [u8]) = match kind {

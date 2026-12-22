@@ -1401,15 +1401,20 @@ impl Game {
             if pose != POSE_DEAD && pose != POSE_HURT {
                 // aim-up pose: the AI sprite already raises the gun pointing up, so swap
                 // sprites instead of rotating the weapon-icon overlay
-                let up_tex = if p.aim.y < -0.35 && !p.crouching {
-                    crate::art::sprite_up(char_index(p.char_id))
+                let aiming_up = p.aim.y < -0.35 && !p.crouching;
+                let straight_up = aiming_up && p.aim.x.abs() < 0.25;
+                let up2_tex = if straight_up { crate::art::sprite_up2(char_index(p.char_id)) } else { None };
+                let is_up2 = up2_tex.is_some();
+                let up_tex = if aiming_up {
+                    if is_up2 { up2_tex } else { crate::art::sprite_up(char_index(p.char_id)) }
                 } else {
                     None
                 };
                 if let Some(tex) = up_tex.or_else(|| crate::art::sprite(char_index(p.char_id))) {
                     let sw = tex.width();
                     let sh = tex.height().max(1.0);
-                    let target_h = if p.crouching { 29.0 } else { 41.0 };
+                    // the straight-up sprite is drawn at natural size (body ~41px + raised gun above)
+                    let target_h = if is_up2 { sh } else if p.crouching { 29.0 } else { 41.0 };
                     let target_w = sw * (target_h / sh);
                     let bob = if pose == POSE_RUN {
                         -(((self.time * 13.0 + p.id as f32 * 0.7).sin()).abs() * 1.6)
@@ -1436,8 +1441,8 @@ impl Game {
                     if p.muzzle > 0.0 {
                         let reach = if p.crouching { 12.0 } else { 14.0 };
                         let my0 = if p.crouching { p.y - 23.0 } else { p.y - 32.0 };
-                        let mx = (p.x + if p.aim.x != 0.0 { p.aim.x * (reach + 4.0) } else { p.facing as f32 * 4.0 } - cam).round();
-                        let my = (my0 + p.aim.y * 18.0).round();
+                        let mx = (p.x + if is_up2 { p.facing as f32 * 2.0 } else if p.aim.x != 0.0 { p.aim.x * (reach + 4.0) } else { p.facing as f32 * 4.0 } - cam).round();
+                        let my = if is_up2 { (p.y - 56.0).round() } else { (my0 + p.aim.y * 18.0).round() };
                         draw_rectangle(mx - 2.0, my - 2.0, 5.0, 5.0, rgb(0xFFF3A0));
                         draw_rectangle(mx - 1.0, my - 1.0, 3.0, 3.0, rgb(0xFFD23F));
                         draw_rectangle(mx, my, 1.0, 1.0, rgb(0xFFFFFF));
