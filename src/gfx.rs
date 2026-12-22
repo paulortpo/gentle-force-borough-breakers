@@ -324,6 +324,33 @@ pub struct EnemyDraw {
 }
 
 pub fn draw_enemy(e: &EnemyDraw) {
+    // AI sprite path: natural size, centered on e.x, bottom at e.y (floating kinds
+    // keep the procedural bob/offset). Sprites face RIGHT, so flip_x when facing left.
+    if let Some(tex) = crate::art::enemy_sprite(e.kind) {
+        let w = tex.width();
+        let h = tex.height();
+        let alpha = if e.state == EST_DEAD { (1.0 - e.dead_t / 0.8).max(0.0) } else { 1.0 };
+        let mut col = if e.flash { WHITE } else { rgb(0xFFFFFF) };
+        col.a = alpha;
+        let bottom = if e.kind == EnemyKind::Drone {
+            e.y + 3.0 + (e.t * 6.0 + e.seed).sin() * 1.5 // procedural drone floats, body bottom ~y+3+bob
+        } else {
+            e.y
+        };
+        let dx = e.x - w * 0.5;
+        let dy = bottom - h;
+        draw_texture_ex(&tex, dx, dy, col, DrawTextureParams { dest_size: Some(vec2(w, h)), flip_x: e.facing < 0, ..Default::default() });
+        if e.flash {
+            draw_rectangle(dx, dy, w, h, rgba(0xFFFFFF, alpha));
+        }
+        if e.muzzle > 0.0 {
+            let fx = e.x + if e.facing >= 0 { w * 0.5 - 1.0 } else { -(w * 0.5 - 1.0) };
+            let fy = bottom - h * 0.6;
+            draw_rectangle(fx - 2.0, fy - 3.0, 5.0, 6.0, rgb(0xFFF3A0));
+            draw_rectangle(fx, fy - 1.0, 2.0, 2.0, rgb(0xFFD23F));
+        }
+        return;
+    }
     let facing = if e.facing >= 0 { 1.0 } else { -1.0 };
     let alpha = if e.state == EST_DEAD { (1.0 - e.dead_t / 0.8).max(0.0) } else { 1.0 };
     let flash = e.flash;

@@ -1306,6 +1306,98 @@ pub fn draw_boss(b: &Boss, t: f32, cam_x: f32, target: Option<(f32, f32)>) {
     let facing = if b.facing >= 0 { 1.0 } else { -1.0 };
     let flash = b.flash > 0.0 || (b.invuln > 0.0 && ((t * 20.0) as i32) % 2 == 0);
     let alpha = if b.dead { (1.0 - b.dead_t / 2.2).max(0.0) } else { 1.0 };
+
+    // AI sprite path: natural pixel size, centered on b.x, bottom edge at b.y.
+    // The sprites face RIGHT, so flip_x when the boss faces left.
+    if let Some(tex) = crate::art::boss_sprite(b.kind) {
+        let w = tex.width();
+        let h = tex.height();
+        let mut col = if flash { WHITE } else { rgb(0xFFFFFF) };
+        col.a = alpha;
+        let dx = x - w * 0.5;
+        let dy = y - h;
+        draw_texture_ex(&tex, dx, dy, col, DrawTextureParams { dest_size: Some(vec2(w, h)), flip_x: b.facing < 0, ..Default::default() });
+        if flash {
+            // white flash overlay, same condition as the procedural body
+            draw_rectangle(dx, dy, w, h, rgba(0xFFFFFF, alpha));
+        }
+        // muzzle flash when the boss fires (only the bosses whose procedural art draws one)
+        if b.muzzle > 0.0 && matches!(b.kind, BossKind::Sniper | BossKind::Mech | BossKind::Kingpin) {
+            let mx = x + facing * (w * 0.5 - 2.0);
+            let my = y - h * 0.55;
+            draw_rectangle(mx - 5.0, my - 6.0, 10.0, 12.0, rgb(0xFFF3A0));
+            draw_rectangle(mx - 2.0, my - 3.0, 5.0, 6.0, rgb(0xFFD23F));
+        }
+        // special overlays preserved exactly as drawn by the procedural art
+        match b.kind {
+            BossKind::Mook => {
+                if b.state == 5 {
+                    for k in 0..3 {
+                        let sx = x + ((t * 4.0 + k as f32 * 2.1).cos() * 14.0);
+                        draw_rectangle(sx.round(), y - 70.0 + ((t * 6.0 + k as f32).sin() * 3.0).round(), 4.0, 4.0, rgb(0xFFD23F));
+                    }
+                }
+            }
+            BossKind::Sniper => {
+                if b.state == 1 {
+                    if let Some((tx, ty)) = target {
+                        let sx = if b.facing >= 0 { b.x + 26.0 } else { b.x - 26.0 };
+                        let sy = b.y - 24.0;
+                        draw_line(sx - cam_x, sy, tx - cam_x, ty - 18.0, 1.0, rgba(0xFF3D3D, 0.55));
+                        draw_circle(tx - cam_x, ty - 18.0, 2.5, rgb(0xFF3D3D));
+                    }
+                }
+            }
+            BossKind::Train => {
+                let glow = 0.6 + 0.4 * (t * 12.0).sin();
+                draw_circle(x + (if facing > 0.0 { 44.0 } else { -44.0 }), y - 30.0, 5.0, rgba(0xFFF3A0, glow));
+                draw_circle(x + (if facing > 0.0 { 44.0 } else { -44.0 }), y - 16.0, 4.0, rgba(0xFF5A3D, glow));
+                let cx = x + facing * 46.0;
+                let tri1 = vec2(cx, y - 30.0); let tri2 = vec2(cx + facing * 70.0, y - 44.0); let tri3 = vec2(cx + facing * 70.0, y - 16.0);
+                draw_triangle(tri1, tri2, tri3, rgba(0xFFF3A0, 0.16));
+                if b.state == 1 && ((t * 8.0) as i32) % 2 == 0 {
+                    draw_rectangle(x - 48.0, y - 54.0, 96.0, 4.0, rgb(0xFFD23F));
+                }
+            }
+            BossKind::Mech => {
+                if b.invuln > 0.0 {
+                    draw_circle(x, y - 40.0, 52.0, rgba(0x2DE2E6, 0.14));
+                    draw_circle(x, y - 40.0, 52.0, rgba(0x2DE2E6, 0.0));
+                    for k in 0..8 {
+                        let a = t * 2.0 + k as f32 * 0.785;
+                        draw_rectangle(x + a.cos() * 50.0 - 2.0, y - 40.0 + a.sin() * 50.0 - 2.0, 4.0, 4.0, rgba(0x2DE2E6, 0.8));
+                    }
+                }
+            }
+            BossKind::Reaper => {
+                if b.state == 10 || b.state == 14 {
+                    for k in 0..3 {
+                        let ph = (t * 8.0 + k as f32) % 1.0;
+                        draw_rectangle(x - 46.0 - ph * 14.0, y - 44.0 - ph * 12.0, 6.0, 6.0, rgba(0xFF7A1A, 0.6 * (1.0 - ph)));
+                    }
+                }
+            }
+            BossKind::Frost => {
+                for k in 0..4 {
+                    let a = t * 1.5 + k as f32 * 1.57;
+                    draw_rectangle(x + a.cos() * 26.0 - 2.0, y - 28.0 + a.sin() * 18.0 - 2.0, 4.0, 4.0, rgba(0xBFE4FF, 0.7));
+                }
+            }
+            BossKind::Kingpin => {
+                if b.phase == 2 && b.invuln > 0.0 {
+                    for k in 0..8 { let a = t * 2.5 + k as f32 * 0.785; draw_rectangle(x + a.cos() * 56.0 - 2.0, y - 44.0 + a.sin() * 46.0 - 2.0, 4.0, 4.0, rgba(0xFFD23F, 0.85)); }
+                } else if b.phase == 3 {
+                    let bob = (t * 2.0).sin() * 4.0;
+                    for k in 0..6 {
+                        let a = t * 2.0 + k as f32 * 1.047;
+                        draw_rectangle(x + a.cos() * 44.0 - 2.0, y - 44.0 + bob + a.sin() * 30.0 - 2.0, 4.0, 4.0, if k % 2 == 0 { rgb(0xFFD23F) } else { rgb(0xFF3D5A) });
+                    }
+                }
+            }
+            _ => {}
+        }
+        return;
+    }
     let p = |lx: f32, ly: f32, w: f32, h: f32, col: u32| {
         let wx = if facing > 0.0 { x + lx } else { x - (lx + w) };
         let mut c = if flash { WHITE } else { rgb(col) };

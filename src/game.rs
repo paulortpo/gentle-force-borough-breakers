@@ -232,6 +232,9 @@ pub enum Action {
     GoSelect,
     GoStory,
     BeginRun,
+    StoryNext,
+    StoryPrev,
+    StorySkip,
     GoHelp,
     GoRanking,
     GoAchievements,
@@ -620,6 +623,7 @@ pub struct Game {
     pub select_turn: usize,
     pub start_level_idx: usize,
     pub story_start: bool,
+    pub story_slide: usize,
 
     // run
     pub run_coop: bool,
@@ -713,6 +717,7 @@ impl Game {
             select_turn: 0,
             start_level_idx: 0,
             story_start: false,
+            story_slide: 0,
             run_coop: false,
             run_chars: [0, 1],
             score: 0,
@@ -1496,9 +1501,9 @@ impl Game {
         let base_angle = aim.y.atan2(aim.x);
         // the in-game sprites hold the gun at shoulder height (~80% of the 41px sprite), so the muzzle
         // sits at p.y - 32 standing / p.y - 23 crouching, at the barrel tip
-        let (muzzle_y, reach) = if p.crouching { (p.y - 23.0, 14.0) } else { (p.y - 32.0, 16.0) };
-        let ox = p.x + aim.x * reach + if aim.y != 0.0 { p.facing as f32 * 5.0 } else { 0.0 };
-        let oy = muzzle_y + aim.y * 10.0;
+        let (muzzle_y, reach) = if p.crouching { (p.y - 23.0, 12.0) } else { (p.y - 32.0, 14.0) };
+        let ox = p.x + if aim.x != 0.0 { aim.x * reach } else { p.facing as f32 * 3.0 };
+        let oy = muzzle_y + aim.y * 16.0;
 
         // Google ability: SCAR-H fires a 4-colour fan
         if p.char_id == CharId::Google && p.weapon == WeaponKind::Scar {

@@ -8,6 +8,11 @@ OUT = "art"
 # (raw file, output png, width, height, palette colors)
 JOBS = [
     ("title_raw.jpeg", "title.png", 512, 288, 128),
+    ("story_1_raw.jpeg", "story_1.png", 512, 288, 128),
+    ("story_2_raw.jpeg", "story_2.png", 512, 288, 128),
+    ("story_3_raw.jpeg", "story_3.png", 512, 288, 128),
+    ("story_4_raw.jpeg", "story_4.png", 512, 288, 128),
+    ("story_5_raw.jpeg", "story_5.png", 512, 288, 128),
     ("bg_bronx_raw.jpeg", "bg_bronx.png", 512, 288, 96),
     ("bg_rooftops_raw.jpeg", "bg_rooftops.png", 512, 288, 96),
     ("bg_subway_raw.jpeg", "bg_subway.png", 512, 288, 96),

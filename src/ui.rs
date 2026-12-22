@@ -214,17 +214,68 @@ impl Game {
         }
     }
 
-    // ============================================================ STORY
+    // ============================================================ STORY (slideshow con imágenes)
+    fn draw_initials_compact(&mut self, y: f32) {
+        for i in 0..3 {
+            let x = 240.0 - 70.0 + i as f32 * 48.0;
+            let selected = self.initial_slot == i;
+            self.button(x, y, 12.0, 18.0, "+", Action::InitUp(i), false, false);
+            draw_rectangle(x + 13.0, y, 20.0, 18.0, if selected { rgb(0x0A0A18) } else { rgb(0x15152C) });
+            draw_rectangle_lines(x + 13.0, y, 20.0, 18.0, 1.5, if selected { rgb(0xFFD23F) } else { rgb(0x3C3C7A) });
+            let ch = CHARSET[self.save.initials[i].min(CHARSET.len() - 1)] as char;
+            font::text_c(&ch.to_string(), x + 23.0, y + 2.0, rgb(if selected { 0xFFD23F } else { 0x2DE2E6 }), 2.0);
+            self.ui_buttons.push((Rect::new(x + 13.0, y, 20.0, 18.0), Action::SetSlot(i)));
+            self.button(x + 34.0, y, 12.0, 18.0, "-", Action::InitDown(i), false, false);
+        }
+    }
+
     fn draw_story_ui(&mut self) {
         self.panel(22.0, 6.0, 436.0, 258.0);
-        font::text_oc("LA HISTORIA", 240.0, 14.0, rgb(0xFFD23F), rgb(0x1A0B2E), 2.0);
-        font::text_wrap(STORY_TEXT, 38.0, 36.0, 404.0, rgb(0xE8E4FF), 1.0, 8.0);
-        if self.story_start {
-            self.button(120.0, 212.0, 240.0, 18.0, "A LA CALLE!", Action::BeginRun, true, false);
-        } else {
-            self.button(120.0, 212.0, 240.0, 18.0, "ELEGIR PERSONAJE", Action::GoSelect, true, false);
+        let total = STORY_SLIDES.len();
+        let idx = self.story_slide.min(total - 1);
+        let (title, body) = STORY_SLIDES[idx];
+        let last = idx == total - 1;
+        // illustration
+        let ix = 136.0;
+        let iy = 13.0;
+        let iw = 208.0;
+        let ih = 117.0;
+        draw_rectangle(ix - 3.0, iy - 3.0, iw + 6.0, ih + 6.0, rgb(0x05050C));
+        if let Some(tex) = crate::art::story(idx + 1) {
+            draw_texture_ex(&tex, ix, iy, WHITE, DrawTextureParams { dest_size: Some(vec2(iw, ih)), ..Default::default() });
         }
-        self.button(180.0, 234.0, 120.0, 18.0, "VOLVER", Action::Back, false, false);
+        draw_rectangle_lines(ix - 3.0, iy - 3.0, iw + 6.0, ih + 6.0, 2.0, rgb(0x3C3C7A));
+        // progress dots
+        for k in 0..total {
+            let dx = 240.0 - (total as f32 - 1.0) * 7.0 + k as f32 * 14.0;
+            let col = if k == idx { 0xFFD23F } else if k < idx { 0xFF3D8B } else { 0x3C3C7A };
+            draw_rectangle(dx - 3.0, 136.0, 6.0, 6.0, rgb(col));
+        }
+        // title + body
+        font::text_oc(title, 240.0, 147.0, rgb(0xFFD23F), rgb(0x1A0B2E), 2.0);
+        let body_y = if last { 164.0 } else { 168.0 };
+        font::text_wrap_c(body, 240.0, body_y, 384.0, rgb(0xE8E4FF), 1.0, 9.0);
+        if last {
+            // callsign picker + personal line
+            let name = self.save.initials_string();
+            font::text_c(&format!("LA CALLE CUENTA CON VOS, {}.", name), 240.0, 196.0, rgb(0x2DE2E6), 1.0);
+            self.draw_initials_compact(204.0);
+        }
+        // actions
+        let primary_label = if last {
+            if self.story_start { "A LA CALLE!" } else { "ELEGIR PERSONAJE" }
+        } else {
+            "SIGUIENTE"
+        };
+        let primary_action = if last {
+            if self.story_start { Action::BeginRun } else { Action::GoSelect }
+        } else {
+            Action::StoryNext
+        };
+        self.button(96.0, 232.0, 210.0, 18.0, primary_label, primary_action, true, false);
+        let skip_label = if self.story_start { "SALTAR" } else { "VOLVER" };
+        let skip_action = if self.story_start { Action::StorySkip } else { Action::Back };
+        self.button(318.0, 232.0, 76.0, 18.0, skip_label, skip_action, false, false);
     }
 
     // ============================================================ LEVEL SELECT
@@ -634,23 +685,24 @@ impl Game {
             ("ENEMIGOS DERROTADOS", format!("{}", self.total_kills + self.level_kills)),
             ("TIEMPO TOTAL", format!("{:.1}S", self.run_time)),
             ("PERSONAJE", char_def(ALL_CHARS[self.run_chars[0].min(3)]).name.to_string()),
+            ("RESISTENTE", self.save.initials_string()),
         ];
         for (i, (k, v)) in stats.iter().enumerate() {
             let sy = y + 4.0 + i as f32 * 10.0;
             font::text(k, 82.0, sy, rgb(0xA7A3C9), 1.0);
             font::text_r(v, 398.0, sy, rgb(0xFFD23F), 1.0);
         }
-        self.draw_initials_widget(y + 66.0);
+        self.draw_initials_widget(y + 72.0);
         let saved_label = if self.score_saved { "GUARDADO!" } else { "GUARDAR PUNTAJE" };
-        self.button(160.0, y + 128.0, 160.0, 18.0, saved_label, Action::SaveScore, true, self.score_saved);
+        self.button(160.0, y + 134.0, 160.0, 18.0, saved_label, Action::SaveScore, true, self.score_saved);
         if self.score_saved {
             if self.rank_pos > 0 {
-                font::text_c(&format!("PUESTO #{} EN EL RANKING LOCAL", self.rank_pos), 240.0, y + 152.0, rgb(0x6BFF6B), 1.0);
+                font::text_c(&format!("PUESTO #{} EN EL RANKING LOCAL", self.rank_pos), 240.0, y + 158.0, rgb(0x6BFF6B), 1.0);
             } else {
-                font::text_c("FUERA DEL TOP 10 DEL RANKING", 240.0, y + 152.0, rgb(0xFFD23F), 1.0);
+                font::text_c("FUERA DEL TOP 10 DEL RANKING", 240.0, y + 158.0, rgb(0xFFD23F), 1.0);
             }
         }
-        self.button(140.0, y + 162.0, 200.0, 18.0, "MENU PRINCIPAL", Action::ToTitle, false, false);
+        self.button(140.0, y + 168.0, 200.0, 18.0, "MENU PRINCIPAL", Action::ToTitle, false, false);
     }
 
     // ============================================================ WORLD DRAW
@@ -861,13 +913,37 @@ impl Game {
                         draw_rectangle(dx, dy, target_w, target_h, rgba(0xFFFFFF, 0.55));
                     }
                     if p.muzzle > 0.0 {
-                        let reach = if p.crouching { 14.0 } else { 16.0 };
+                        let reach = if p.crouching { 12.0 } else { 14.0 };
                         let my0 = if p.crouching { p.y - 23.0 } else { p.y - 32.0 };
-                        let mx = (p.x + p.aim.x * (reach + 4.0) + if p.aim.y != 0.0 { p.facing as f32 * 5.0 } else { 0.0 } - cam).round();
-                        let my = (my0 + p.aim.y * 12.0).round();
+                        let mx = (p.x + if p.aim.x != 0.0 { p.aim.x * (reach + 4.0) } else { p.facing as f32 * 4.0 } - cam).round();
+                        let my = (my0 + p.aim.y * 18.0).round();
                         draw_rectangle(mx - 2.0, my - 2.0, 5.0, 5.0, rgb(0xFFF3A0));
                         draw_rectangle(mx - 1.0, my - 1.0, 3.0, 3.0, rgb(0xFFD23F));
                         draw_rectangle(mx, my, 1.0, 1.0, rgb(0xFFFFFF));
+                    }
+                    // aim-up/diagonal gun overlay: the sprite always faces forward, so rotate the
+                    // weapon icon toward p.aim (world-space, facing-aware, see fire_weapon)
+                    if p.aim.y != 0.0 && !p.dead {
+                        if let Some(wtex) = crate::art::weapon_icons() {
+                            let widx = weapon_index(p.weapon);
+                            let cw = wtex.width() / 7.0;
+                            let chh = wtex.height();
+                            let dw = 26.0;
+                            let dh = dw * chh / cw;
+                            let angle = p.aim.y.atan2(p.aim.x);
+                            let anchor = vec2(p.x - cam + p.facing as f32 * 2.0, if p.crouching { p.y - 21.0 } else { p.y - 31.0 });
+                            let center = anchor + p.aim * (dw * 0.5 - 5.0);
+                            let (c, s) = (angle.cos(), angle.sin());
+                            // draw_texture_ex rotates about the top-left; compensate so the cell rotates about its center
+                            let gx = center.x - dw * 0.5 * c + dh * 0.5 * s;
+                            let gy = center.y - dw * 0.5 * s - dh * 0.5 * c;
+                            draw_texture_ex(&wtex, gx, gy, WHITE, DrawTextureParams {
+                                source: Some(Rect::new(widx as f32 * cw, 0.0, cw, chh)),
+                                dest_size: Some(vec2(dw, dh)),
+                                rotation: angle,
+                                ..Default::default()
+                            });
+                        }
                     }
                     drew_sprite = true;
                 }
@@ -1028,6 +1104,12 @@ impl Game {
 
     // ============================================================ HUD
     fn draw_portrait(&self, x: f32, y: f32, id: CharId) {
+        // AI art portrait (16x16 with a 1px dark border)
+        if let Some(tex) = crate::art::hud_portrait(char_index(id)) {
+            draw_texture_ex(&tex, x, y, WHITE, DrawTextureParams { dest_size: Some(vec2(16.0, 16.0)), ..Default::default() });
+            draw_rectangle_lines(x, y, 16.0, 16.0, 1.0, rgb(0x0A0A18));
+            return;
+        }
         let pal = char_pal(id);
         draw_rectangle(x, y, 16.0, 16.0, rgb(0x0A0A18));
         draw_rectangle(x + 1.0, y + 1.0, 14.0, 14.0, rgb(pal.top));
@@ -1070,16 +1152,26 @@ impl Game {
             let ratio = (p.hp / p.max_hp).clamp(0.0, 1.0);
             let hp_col = if ratio > 0.5 { 0x6BFF6B } else if ratio > 0.25 { 0xFFD23F } else { 0xFF4757 };
             draw_rectangle(24.0, y0 + 12.0, (58.0 * ratio).round(), 3.0, rgb(hp_col));
-            // weapon + ammo
+            // weapon icon + name + ammo
             let wd = weapon_def(p.weapon);
-            font::text(wd.name, 90.0, y0 + 2.0, rgb(wd.color), 1.0);
+            if let Some(tex) = crate::art::weapon_icons() {
+                let widx = weapon_index(p.weapon);
+                let cw = tex.width() / 7.0;
+                let chh = tex.height();
+                draw_texture_ex(&tex, 88.0, y0 + 4.0, WHITE, DrawTextureParams {
+                    source: Some(Rect::new(widx as f32 * cw, 0.0, cw, chh)),
+                    dest_size: Some(vec2(28.0, 14.0)),
+                    ..Default::default()
+                });
+            }
+            font::text(wd.name, 120.0, y0 + 2.0, rgb(wd.color), 1.0);
             if p.ammo < 0 {
-                font::text("INF", 90.0, y0 + 11.0, rgb(0xA7A3C9), 1.0);
+                font::text("INF", 120.0, y0 + 11.0, rgb(0xA7A3C9), 1.0);
             } else {
-                font::text(&format!("X{}", p.ammo), 90.0, y0 + 11.0, rgb(0xA7A3C9), 1.0);
+                font::text(&format!("X{}", p.ammo), 120.0, y0 + 11.0, rgb(0xA7A3C9), 1.0);
             }
             // powerup timers
-            let mut px = 150.0;
+            let mut px = 200.0;
             if p.shield > 0.0 {
                 font::text(&format!("ESC {:.0}", p.shield), px, y0 + 2.0, rgb(0x2DE2E6), 1.0);
                 px += 40.0;
@@ -1102,8 +1194,12 @@ impl Game {
         if coop {
             font::text_r(&format!("TAGS {}", self.level_tags), 476.0, 20.0, rgb(0xB8B4DA), 1.0);
         } else {
-            // tags indicator small
-            font::text(&format!("TAG {}", if self.tag.taken { "OK" } else { "--" }), 204.0, 11.0, rgb(0x2DE2E6), 1.0);
+            // tag progress readout (saved marks + current level's mark if picked up this run)
+            let mut tag_count = self.save.tags.iter().filter(|t| **t).count();
+            if self.level_index < 10 && !self.save.tags[self.level_index] && self.tag.taken {
+                tag_count += 1;
+            }
+            font::text(&format!("MARCA {}/10", tag_count), 204.0, 11.0, rgb(if self.tag.taken { 0xFFD23F } else { 0x2DE2E6 }), 1.0);
         }
 
         // boss bar
@@ -1176,6 +1272,16 @@ impl Game {
         let pm = crate::game::pad_mask(0);
         let pad_pressed = pm & !self.pad_mask_prev;
         self.pad_mask_prev = pm;
+        if self.screen == Screen::Story {
+            if is_key_pressed(KeyCode::Right) || pad_pressed & (1 << 15) != 0 {
+                self.activate(Action::StoryNext, audio);
+                return;
+            }
+            if is_key_pressed(KeyCode::Left) || pad_pressed & (1 << 14) != 0 {
+                self.activate(Action::StoryPrev, audio);
+                return;
+            }
+        }
         if self.screen == Screen::GameOver || self.screen == Screen::Victory {
             if pad_pressed & (1 << 14) != 0 {
                 self.initial_slot = (self.initial_slot + 2) % 3;
@@ -1404,6 +1510,7 @@ impl Game {
                     let _ = (p1, p2);
                     if !self.coop || self.pick_p2.is_some() {
                         self.story_start = true;
+                        self.story_slide = 0;
                         self.set_screen(Screen::Story);
                         audio.sfx("select");
                     }
@@ -1411,8 +1518,32 @@ impl Game {
             }
             Action::GoStory => {
                 self.story_start = false;
+                self.story_slide = 0;
                 self.set_screen(Screen::Story);
                 audio.sfx("select");
+            }
+            Action::StoryNext => {
+                if self.story_slide + 1 < STORY_SLIDES.len() {
+                    self.story_slide += 1;
+                    audio.sfx("select");
+                } else if self.story_start {
+                    self.activate(Action::BeginRun, audio);
+                } else {
+                    self.activate(Action::GoSelect, audio);
+                }
+            }
+            Action::StoryPrev => {
+                if self.story_slide > 0 {
+                    self.story_slide -= 1;
+                    audio.sfx("menu");
+                }
+            }
+            Action::StorySkip => {
+                if self.story_start {
+                    self.activate(Action::BeginRun, audio);
+                } else {
+                    self.activate(Action::GoSelect, audio);
+                }
             }
             Action::BeginRun => {
                 if let Some(p1) = self.pick_p1 {

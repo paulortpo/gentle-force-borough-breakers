@@ -81,3 +81,64 @@ pub fn boss_splash(kind: crate::data::BossKind) -> Option<Texture2D> {
     };
     cached(key, bytes)
 }
+
+pub fn story(n: usize) -> Option<Texture2D> {
+    let (key, bytes): (&'static str, &'static [u8]) = match n {
+        1 => ("story_1", include_bytes!("../art/story_1.png")),
+        2 => ("story_2", include_bytes!("../art/story_2.png")),
+        3 => ("story_3", include_bytes!("../art/story_3.png")),
+        4 => ("story_4", include_bytes!("../art/story_4.png")),
+        _ => ("story_5", include_bytes!("../art/story_5.png")),
+    };
+    cached(key, bytes)
+}
+
+pub fn boss_sprite(kind: crate::data::BossKind) -> Option<Texture2D> {
+    use crate::data::BossKind::*;
+    let (key, bytes): (&'static str, &'static [u8]) = match kind {
+        Mook => ("bosspr_mook", include_bytes!("../art/bosspr_mook.png")),
+        Sniper => ("bosspr_sniper", include_bytes!("../art/bosspr_sniper.png")),
+        Train => ("bosspr_train", include_bytes!("../art/bosspr_train.png")),
+        Mech => ("bosspr_mech", include_bytes!("../art/bosspr_mech.png")),
+        Reaper => ("bosspr_reaper", include_bytes!("../art/bosspr_reaper.png")),
+        Frost => ("bosspr_frost", include_bytes!("../art/bosspr_frost.png")),
+        Crusher => ("bosspr_crusher", include_bytes!("../art/bosspr_crusher.png")),
+        Mutant => ("bosspr_mutant", include_bytes!("../art/bosspr_mutant.png")),
+        Warden => ("bosspr_warden", include_bytes!("../art/bosspr_warden.png")),
+        Kingpin => ("bosspr_kingpin", include_bytes!("../art/bosspr_kingpin.png")),
+    };
+    cached(key, bytes)
+}
+
+pub fn hud_portrait(char_idx: usize) -> Option<Texture2D> {
+    let (key, bytes): (&'static str, &'static [u8]) = match char_idx {
+        0 => ("hud_google", include_bytes!("../art/hud_google.png")),
+        1 => ("hud_apple", include_bytes!("../art/hud_apple.png")),
+        2 => ("hud_nvidia", include_bytes!("../art/hud_nvidia.png")),
+        _ => ("hud_gentleman", include_bytes!("../art/hud_gentleman.png")),
+    };
+    cached(key, bytes)
+}
+
+/// Strip of 7 equal cells (one per weapon, in WeaponKind/ALL_WEAPONS order:
+/// SCAR-H, ACR, FAMAS, STRIKER, INTERVENTION, LANZALLAMAS, RPG-7).
+pub fn weapon_icons() -> Option<Texture2D> {
+    cached("wicons", include_bytes!("../art/wicons.png"))
+}
+
+pub fn enemy_sprite(kind: crate::data::EnemyKind) -> Option<Texture2D> {
+    use crate::data::EnemyKind::*;
+    let (key, bytes): (&'static str, &'static [u8]) = match kind {
+        Thug => ("enemy_thug", include_bytes!("../art/enemy_thug.png")),
+        Gunner => ("enemy_gunner", include_bytes!("../art/enemy_gunner.png")),
+        Sniper => ("enemy_sniper", include_bytes!("../art/enemy_sniper.png")),
+        Drone => ("enemy_drone", include_bytes!("../art/enemy_drone.png")),
+        Bomber => ("enemy_bomber", include_bytes!("../art/enemy_bomber.png")),
+        Brute => ("enemy_brute", include_bytes!("../art/enemy_brute.png")),
+        Turret => ("enemy_turret", include_bytes!("../art/enemy_turret.png")),
+        Mutant => ("enemy_mutant", include_bytes!("../art/enemy_mutant.png")),
+        Biker => ("enemy_biker", include_bytes!("../art/enemy_biker.png")),
+        Kamikaze => ("enemy_kamikaze", include_bytes!("../art/enemy_kamikaze.png")),
+    };
+    cached(key, bytes)
+}

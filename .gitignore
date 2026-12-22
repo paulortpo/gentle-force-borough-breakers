@@ -4,3 +4,6 @@ art/raw/
 *.log
 .DS_Store
 media/captures/
+
+scripts/__pycache__/
+*.zip

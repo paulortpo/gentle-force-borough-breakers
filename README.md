@@ -43,10 +43,10 @@ El **Sindicato del Asfalto** tomó los cinco distritos de Nueva York: cobra peaj
 - **La ciudad:** Nueva York vive de la calle — grafitis, talleres, música y código abierto — hasta que **el Sindicato del Asfalto** empezó a comprar manzanas y cobrar peaje.
 - **El Sindicato:** controla el subway, compró la comisaría, llenó el puerto y levantó su torre en el centro. Su jefe, **el Rey del Asfalto**, quiere una ciudad sin calle: sin grafitis, sin vecinos, sin resistencia.
 - **La resistencia GENTLE:** el nombre viene de *Los Gentle*, un viejo crew de grafiteros que marcaba las paredes para señalar refugios. Hoy es una red de vecinos, artistas y programadores. Su fundador, **EL GENTLEMAN**, desapareció cuando el Sindicato tomó la torre; dejó su lema: *código limpio, calle limpia*.
-- **Las marcas GENTLE:** hay una escondida en cada nivel. Quien encuentre las 10 descubre dónde está **GENTLE HQ**, el refugio de la resistencia (nivel secreto).
+- **Las marcas GENTLE (el objetivo real):** el Gentleman escondió **diez marcas GENTLE**, una por barrio, antes de desaparecer: juntas forman el mapa hacia **GENTLE HQ**. En cada nivel hay una escondida (el HUD lleva la cuenta con `MARCA x/10`); al recuperar las 10 se abre el **nivel secreto GENTLE HQ**.
 - **Los tres capos:** el Sindicato les cortó las búsquedas, los dispositivos y las gráficas. **EL BUSCADOR**, **EL CORE** y **EL VERDE** salen a recuperarlos… y a romper el asfalto.
 
-La historia completa se lee en **HISTORIA** (menú principal) y como prólogo antes de arrancar la campaña; cada nivel tiene su propia introducción y el final tiene epílogo.
+La historia se cuenta en **5 láminas ilustradas** (HISTORIA en el menú principal, o como prólogo antes de arrancar la campaña): cada una con su ilustración generada con Nano Banana 3, su texto y puntos de progreso. En la última lámina elegís **cómo te llamamos** (tus iniciales de resistente) y la calle te nombra. Cada nivel tiene su propia introducción y el final tiene epílogo con tu nombre.
 
 ---
 
@@ -200,7 +200,7 @@ Música retro ✔ (13 pistas chiptune sintetizadas: una por nivel + tema de tít
 
 - **Motor:** Rust + [macroquad](https://macroquad.rs) 0.4. Render a un *render target* de 480×270 con `FilterMode::Nearest`, letterbox calculado por frame y cámara con seguimiento suave (y bloqueo de arena en jefes). Física a 60 Hz con acumulador de tiempo fijo.
 - **Sin assets externos en runtime:** personajes enemigos, jefes, ítems, plataformas, HUD, fuente 5×7 y fondos procedurales de respaldo se dibujan con rectángulos; la música y los SFX se sintetizan a WAV en el arranque y se reproducen con el módulo de audio de macroquad.
-- **Arte IA (Nano Banana 3):** arte clave del título, 10 fondos de nivel, 4 retratos de personaje y 4 sprites en juego. Se descargan desde Gemini web, se reducen a 512×288 con paleta de 96 colores (`scripts/process_art.py`) y los sprites con fondo croma se recortan a 44 px de alto (`scripts/process_sprites.py`). Todo queda embebido en el `.wasm` con `include_bytes!`.
+- **Arte IA (Nano Banana 3, todo desde Gemini web):** arte clave del título, 10 fondos de nivel, 4 retratos de personaje, **5 láminas de historia**, 4 sprites de los héroes, **10 sprites de jefes**, **10 sprites de enemigos**, 4 retratos para el HUD y una tira de 7 iconos de armas. Los fondos e ilustraciones se reducen a 512×288 con paleta de 96 colores (`scripts/process_art.py`); los sprites con fondo croma verde se recortan y cuantizan a su altura de juego (`scripts/cut_sprite.py` para piezas únicas, `scripts/cut_sheet.py` para hojas de sprites en cuadrícula). Todo queda embebido en el `.wasm` con `include_bytes!`.
 - **Persistencia:** ranking, logros, tags encontrados, nivel máximo desbloqueado, iniciales y ajuste de sonido en `localStorage` (en nativo, archivo `.sav`). Puente propio de `localStorage` en `web/mq_js_bundle.js` (sin wasm-bindgen).
 - **Tests:** 20 tests unitarios de integridad de datos (`cargo test`): niveles, jefes, armas, personajes, logros y ranking.
 
@@ -210,9 +210,9 @@ Música retro ✔ (13 pistas chiptune sintetizadas: una por nivel + tema de tít
 Cargo.toml              Proyecto Rust (binario gentle-force)
 src/main.rs             Loop principal, render target 480×270 y letterbox
 src/game.rs             Motor: jugadores, armas, enemigos, balas, pickups, checkpoints, HUD
-src/bosses.rs           IA de los 10 jefes + arte pixel de jefes
+src/bosses.rs           IA de los 10 jefes + sprites IA de jefes (con arte procedural de respaldo)
 src/ui.rs               Pantallas: título, selector, niveles, ayuda, ranking, logros, pausa, game over, victoria
-src/gfx.rs              Sprites procedurales: personajes, enemigos, items, plataformas, peligros
+src/gfx.rs              Sprites IA de enemigos + procedurales de respaldo, items, plataformas, peligros
 src/bg.rs               Temas y fondos (capa de ilustración IA + respaldo procedural)
 src/art.rs              Carga de las ilustraciones IA embebidas (PNG)
 src/audio.rs            Síntesis WAV: música chiptune por nivel, música de jefes, SFX
@@ -224,7 +224,7 @@ art/                    Ilustraciones IA procesadas + sprites (PNG)
 web/                    index.html + bundle JS (con puente de localStorage) para la build web
 docs/                   Build estática publicada en GitHub Pages
 media/                  Tráiler (GIF/WebP) y capturas del juego
-scripts/                build-web.sh, process_art.py, process_sprites.py, gem_take.sh, make_media.py, capture_server.py
+scripts/                build-web.sh, process_art.py, process_sprites.py, cut_sprite.py, cut_sheet.py, gem_take.sh, gem_pull.py, gem_take_payload.py, make_media.py, capture_server.py
 native-libs/            Stub de imm32 + config de link para el build nativo con el toolchain GNU
 .github/workflows/      CI: compila el .wasm en cada push
 odd/tasks/              Documento de seguimiento ODD de la jam
