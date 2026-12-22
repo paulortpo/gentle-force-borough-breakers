@@ -7,11 +7,13 @@ SHOTS = "media/screenshots"
 os.makedirs(SHOTS, exist_ok=True)
 
 def crop_game(path):
+    """Crop the 16:9 game area from a browser canvas capture (handles any viewport aspect)."""
     im = Image.open(path).convert("RGB")
     w, h = im.size
-    gh = round(w * 270 / 480)
-    top = (h - gh) // 2
-    return im.crop((0, top, w, top + gh))
+    s = min(w / 480.0, h / 270.0)
+    dw, dh = round(480 * s), round(270 * s)
+    dx, dy = (w - dw) // 2, (h - dh) // 2
+    return im.crop((dx, dy, dx + dw, dy + dh))
 
 # ---------------- screenshots (2x nearest upscale, crisp pixel art) ----------------
 STILLS = [
@@ -21,11 +23,13 @@ STILLS = [
     ("shot_boss1.png", "04_boss_bronx.png"),
     ("shot_level8.png", "05_level8_lab.png"),
     ("shot_boss10.png", "06_boss_kingpin.png"),
+    ("shot_boss1.png", "04_boss_bronx_card.png"),
     ("shot_clear.png", "07_level_clear.png"),
     ("shot_victory.png", "08_victory.png"),
     ("shot_ranking.png", "09_ranking.png"),
     ("shot_achievements.png", "10_achievements.png"),
     ("shot_help.png", "11_how_to_play.png"),
+    ("shot_story.png", "12_story.png"),
 ]
 for src, dst in STILLS:
     p = os.path.join(CAP, src)
@@ -38,8 +42,8 @@ for src, dst in STILLS:
 
 # ---------------- trailer (animated gif + webp) ----------------
 CLIPS = [
-    ("tr_title", 10), ("tr_select", 10), ("tr_l1", 30), ("tr_boss1", 22),
-    ("tr_lab", 24), ("tr_king", 18), ("tr_win", 10),
+    ("tr_title", 10), ("tr_story", 14), ("tr_select", 10), ("tr_l1", 30),
+    ("tr_boss1", 22), ("tr_lab", 22), ("tr_king", 18), ("tr_win", 10),
 ]
 frames = []
 for prefix, n in CLIPS:
