@@ -59,7 +59,8 @@ La historia se cuenta en **5 láminas ilustradas** (HISTORIA en el menú princip
 | ![Nivel 8](media/screenshots/05_level8_lab.png) **Nivel 8 · Laboratorio Subterráneo** | ![Jefe final](media/screenshots/06_boss_kingpin.png) **Jefe final · El Rey del Sindicato** |
 | ![Nivel completado](media/screenshots/07_level_clear.png) **Nivel completado** | ![Victoria](media/screenshots/08_victory.png) **Pantalla de victoria** |
 | ![Ranking](media/screenshots/09_ranking.png) **Ranking local** | ![Logros](media/screenshots/10_achievements.png) **Logros** |
-| ![Cómo jugar](media/screenshots/11_how_to_play.png) **Cómo jugar** | ![Historia](media/screenshots/12_story.png) **La historia (lore)** |
+| ![Cómo jugar](media/screenshots/11_how_to_play.png) **Cómo jugar** | ![Historia](media/screenshots/12_story.png) **Historia ilustrada (lámina 1)** |
+| ![Iniciales](media/screenshots/13_story_callsign.png) **Elegí cómo te llamamos** | ![Apuntar arriba](media/screenshots/14_aim_up.png) **Apuntar arriba o en diagonal** |
 | ![Fondos IA](art/bg_fortress.png) **Nivel 10 · Torre del Sindicato** (arte IA) | ![Jefe final](art/boss_kingpin.png) **Carta de jefe** (arte IA) |
 
 ### Galería de los 10 niveles (fondos con Nano Banana 3)
