@@ -72,6 +72,18 @@ La historia completa se lee en **HISTORIA** (menú principal) y como prólogo an
 | ![Depósito](art/bg_warehouse.png) **7 · Depósito del Puerto** | ![Laboratorio](art/bg_lab.png) **8 · Laboratorio Subterráneo** |
 | ![Torre Cero-G](art/bg_tower.png) **9 · Torre Cero-G** | ![Torre del Sindicato](art/bg_fortress.png) **10 · Torre del Sindicato** |
 
+### Galería de jefes (cartas de presentación con Nano Banana 3)
+
+| | |
+|---|---|
+| ![El Matón del Bronx](art/boss_mook.png) **El Matón del Bronx** | ![El Francotirador](art/boss_sniper.png) **El Francotirador** |
+| ![El Tren Fantasma](art/boss_train.png) **El Tren Fantasma** | ![Mechano-Warden](art/boss_mech.png) **Mechano-Warden** |
+| ![El Segador del Puente](art/boss_reaper.png) **El Segador del Puente** | ![La Reina del Hielo](art/boss_frost.png) **La Reina del Hielo** |
+| ![El Aplastador](art/boss_crusher.png) **El Aplastador** | ![Alfa Mutante](art/boss_mutant.png) **Alfa Mutante** |
+| ![Guardián Cero-G](art/boss_warden.png) **Guardián Cero-G** | ![El Rey del Sindicato](art/boss_kingpin.png) **El Rey del Sindicato** |
+
+Cada jefe aparece con su **carta de presentación** al entrar en la arena (arte generado con Nano Banana 3 y reducido a pixel art 512×288).
+
 ---
 
 ## 📦 Entrega de la jam
