@@ -13,7 +13,7 @@ fn levels() -> Vec<LevelDef> {
 #[test]
 fn levels_ten_indices_and_continuous_arena_ground() {
     let lv = levels();
-    assert_eq!(lv.len(), 10, "expected exactly 10 levels");
+    assert_eq!(lv.len(), 11, "expected 10 main levels + 1 secret level");
     for (i, l) in lv.iter().enumerate() {
         assert_eq!(l.index, i, "level at position {} has index {} (indices must be 0..=9)", i, l.index);
         assert!(l.width >= 3200.0, "level {} ({}) width {} < 3200", l.index, l.name, l.width);
@@ -223,9 +223,12 @@ fn level_bosses_cover_all_ten_kinds_one_to_one() {
     ];
     let lv = levels();
     for k in all_kinds {
-        let count = lv.iter().filter(|l| l.boss == k).count();
-        assert_eq!(count, 1, "boss kind {:?} assigned to {} levels, expected exactly 1", k, count);
+        let count = lv.iter().take(10).filter(|l| l.boss == k).count();
+        assert_eq!(count, 1, "boss kind {:?} assigned to {} main levels, expected exactly 1", k, count);
     }
+    assert_eq!(lv.len(), 11, "expected a secret 11th level (GENTLE HQ)");
+    assert_eq!(lv[10].index, 10);
+    assert_eq!(lv[10].name, "GENTLE HQ");
 }
 
 // ============================================================ ACHIEVEMENTS

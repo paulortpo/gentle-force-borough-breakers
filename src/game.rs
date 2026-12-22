@@ -797,7 +797,7 @@ impl Game {
     }
 
     pub fn start_level(&mut self, level_idx: usize, audio: &mut AudioEngine, reset_run_score: bool) {
-        let idx = level_idx.min(9);
+        let idx = level_idx.min(self.levels.len() - 1);
         self.level_index = idx;
         self.level = self.levels[idx].clone();
         self.bg = Bg::new(&self.level);
@@ -2783,8 +2783,8 @@ impl Game {
                 self.float_text(tx + 18.0, ty - 4.0, "+500 TAG SECRETO", 0x2DE2E6);
                 self.toast("GRAFITI SECRETO GENTLE ENCONTRADO", 0x2DE2E6);
                 audio.sfx("tag");
-                if !self.save.tags[self.level_index.min(9)] {
-                    self.save.tags[self.level_index.min(9)] = true;
+                if self.level_index < 10 && !self.save.tags[self.level_index] {
+                    self.save.tags[self.level_index] = true;
                     self.save.save();
                 }
                 if self.save.tags.iter().all(|t| *t) {

@@ -218,11 +218,11 @@ impl Game {
             let col = i % 2;
             let row = i / 2;
             let x = 38.0 + col as f32 * 208.0;
-            let y = 42.0 + row as f32 * 38.0;
+            let y = 40.0 + row as f32 * 32.0;
             let lv = &self.levels[i];
             let unlocked = i <= self.save.unlocked;
             let w = 196.0;
-            let h = 34.0;
+            let h = 29.0;
             let idx = self.ui_buttons.len();
             let focused = unlocked && self.focus == idx;
             let bg = if !unlocked {
@@ -243,17 +243,26 @@ impl Game {
             draw_rectangle(x, y, w, h, bg);
             draw_rectangle_lines(x, y, w, h, 1.5, if focused { rgb(0xFFFFFF) } else { rgb(0x3C3C7A) });
             if unlocked {
-                font::text(&format!("{:02} {}", i + 1, lv.name), x + 8.0, y + 5.0, fg, 1.0);
-                font::text(lv.subtitle, x + 8.0, y + 17.0, if focused { rgb(0x06121A) } else { rgb(0xA7A3C9) }, 1.0);
+                font::text(&format!("{:02} {}", i + 1, lv.name), x + 8.0, y + 4.0, fg, 1.0);
+                font::text(lv.subtitle, x + 8.0, y + 15.0, if focused { rgb(0x06121A) } else { rgb(0xA7A3C9) }, 1.0);
                 let tag = if self.save.tags[i] { "TAG OK" } else { "TAG --" };
-                font::text_r(tag, x + w - 8.0, y + 5.0, if focused { rgb(0x06121A) } else { rgb(0xFFD23F) }, 1.0);
+                font::text_r(tag, x + w - 8.0, y + 4.0, if focused { rgb(0x06121A) } else { rgb(0xFFD23F) }, 1.0);
                 self.ui_buttons.push((Rect::new(x, y, w, h), Action::StartLevel(i)));
             } else {
-                font::text(&format!("{:02} BLOQUEADO", i + 1), x + 8.0, y + 8.0, fg, 1.0);
-                font::text("COMPLETA EL NIVEL ANTERIOR", x + 8.0, y + 20.0, fg, 1.0);
+                font::text(&format!("{:02} BLOQUEADO", i + 1), x + 8.0, y + 6.0, fg, 1.0);
+                font::text("COMPLETA EL NIVEL ANTERIOR", x + 8.0, y + 17.0, fg, 1.0);
             }
         }
-        self.button(180.0, 234.0, 120.0, 18.0, "VOLVER", Action::Back, false, false);
+        // secret level: unlocked by finding all 10 GENTLE tags or with the Konami code
+        let secret_ok = self.save.konami || self.save.tags.iter().all(|t| *t);
+        if secret_ok {
+            self.button(38.0, 206.0, 404.0, 19.0, "★ NIVEL SECRETO: GENTLE HQ · LA ROSA NEON ★", Action::StartLevel(10), true, false);
+        } else {
+            draw_rectangle(38.0, 206.0, 404.0, 19.0, rgb(0x14142A));
+            draw_rectangle_lines(38.0, 206.0, 404.0, 19.0, 1.5, rgb(0x3C3C7A));
+            font::text_c("NIVEL SECRETO: HALLA LOS 10 GRAFITIS GENTLE (O USA KONAMI)", 240.0, 211.5, rgb(0x6A6A9A), 1.0);
+        }
+        self.button(180.0, 232.0, 120.0, 18.0, "VOLVER", Action::Back, false, false);
     }
 
     // ============================================================ CHARACTER SELECT
@@ -1028,7 +1037,11 @@ impl Game {
 
         // score + level (right side)
         font::text_r(&format!("PUNTOS {}", self.score), 476.0, 2.0, rgb(0xFFD23F), 1.0);
-        font::text_r(&format!("NIVEL {}/10 {}", self.level_index + 1, self.level.name), 476.0, 11.0, rgb(0x2DE2E6), 1.0);
+        if self.level_index >= 10 {
+            font::text_r(&format!("NIVEL SECRETO · {}", self.level.name), 476.0, 11.0, rgb(0xFF3D8B), 1.0);
+        } else {
+            font::text_r(&format!("NIVEL {}/10 {}", self.level_index + 1, self.level.name), 476.0, 11.0, rgb(0x2DE2E6), 1.0);
+        }
         if coop {
             font::text_r(&format!("TAGS {}", self.level_tags), 476.0, 20.0, rgb(0xB8B4DA), 1.0);
         } else {

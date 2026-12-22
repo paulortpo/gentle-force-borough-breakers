@@ -51,6 +51,16 @@ El **Sindicato del Asfalto** tomó los cinco distritos de Nueva York: cobra peaj
 | ![Ranking](media/screenshots/09_ranking.png) **Ranking local** | ![Logros](media/screenshots/10_achievements.png) **Logros** |
 | ![Cómo jugar](media/screenshots/11_how_to_play.png) **Cómo jugar** | ![Fondos IA](art/bg_fortress.png) **Nivel 10 · Torre del Sindicato** (arte IA) |
 
+### Galería de los 10 niveles (fondos con Nano Banana 3)
+
+| | |
+|---|---|
+| ![El Bronx](art/bg_bronx.png) **1 · El Bronx** | ![Tejados](art/bg_rooftops.png) **2 · Tejados del Barrio** |
+| ![Subway](art/bg_subway.png) **3 · Subway Fantasma** | ![Comisaría](art/bg_precinct.png) **4 · Comisaría Blindada** |
+| ![Puente](art/bg_bridge.png) **5 · Puente Atascado** | ![Invierno](art/bg_winter.png) **6 · Invierno en la Ciudad** |
+| ![Depósito](art/bg_warehouse.png) **7 · Depósito del Puerto** | ![Laboratorio](art/bg_lab.png) **8 · Laboratorio Subterráneo** |
+| ![Torre Cero-G](art/bg_tower.png) **9 · Torre Cero-G** | ![Torre del Sindicato](art/bg_fortress.png) **10 · Torre del Sindicato** |
+
 ---
 
 ## 📦 Entrega de la jam
@@ -113,6 +123,7 @@ Correr ✔ · saltar ✔ · agacharse ✔ (y bajar de plataformas con abajo + sa
 | 8 | Laboratorio Subterráneo | Laboratorio tóxico verde | Enemigos mutantes y charcos de ácido | Alfa Mutante |
 | 9 | Torre Cero-G | Antena sobre las nubes | Gravedad reducida | Guardián Cero-G |
 | 10 | Torre del Sindicato | Fortaleza roja bajo la tormenta | Combate definitivo | El Rey del Sindicato (3 fases) |
+| ★ | **GENTLE HQ** (secreto) | Azotea neón de la torre | Nivel oculto: mezcla de enemigos y láseres | Guardián Cero-G |
 
 ### 6. Enemigos y jefes
 - **10 tipos de enemigos** con comportamientos distintos: matón (melee), fusilero (a distancia), francotirador (estacionario con mira láser), dron (volador), bombardero (granadas en arco), bruto (escudo frontal que bloquea balas), torreta (ráfagas), mutante (saltos), motoquero (vehículo) y kamikaze (explota). ✔ terrestres, voladores y a distancia.
@@ -133,7 +144,7 @@ Música retro ✔ (13 pistas chiptune sintetizadas: una por nivel + tema de tít
 - **Cinemáticas e historia** ✔ (introducción por nivel, textos de historia y final).
 - **Código Konami** ✔ — `↑ ↑ ↓ ↓ ← → ← → B A` en el título: desbloquea a **EL GENTLEMAN** y los 10 niveles (+5000 puntos si ya estaba activo).
 - **Joystick** ✔ — gamepads vía Web Gamepad API: stick o cruceta para moverse y apuntar, `A` saltar, `X`/`RT` disparar, `Start` pausa; en menús cruceta + `A`/`B`; un pad por jugador (hasta 2 pads).
-- **Niveles ocultos** ➖ — hay secretos y niveles desbloqueables, pero no un nivel oculto adicional.
+- **Niveles ocultos** ✔ — **NIVEL SECRETO: GENTLE HQ · LA ROSA NEÓN** (azotea neón, jefe Guardián Cero-G), desbloqueable al encontrar los 10 grafitis GENTLE o con el código Konami; se juega desde SELECCIÓN DE NIVEL.
 
 ---
 
@@ -157,6 +168,7 @@ Música retro ✔ (13 pistas chiptune sintetizadas: una por nivel + tema de tít
 ### Secretos
 - Un **grafiti GENTLE** escondido en cada nivel (+500 puntos y logro al encontrar los 10).
 - **Código Konami** en el título: `↑ ↑ ↓ ↓ ← → ← → B A` → personaje secreto **EL GENTLEMAN** + todos los niveles.
+- **Nivel secreto GENTLE HQ**: aparece en SELECCIÓN DE NIVEL al encontrar los 10 grafitis GENTLE (o con Konami).
 - **Rompé cajas** para conseguir armas y potenciadores; los **brutos** bloquean balas de frente (usá cohetes, láser o pegales por la espalda).
 
 ---

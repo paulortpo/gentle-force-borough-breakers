@@ -957,6 +957,30 @@ pub fn build_levels() -> Vec<LevelDef> {
         vehicles: false,
     });
 
+    // ---------------- LEVEL 11 (SECRETO): GENTLE HQ ----------------
+    v.push(LevelDef {
+        index: 10,
+        name: "GENTLE HQ",
+        subtitle: "NIVEL SECRETO · LA ROSA NEON",
+        intro: "BIENVENIDO A GENTLE HQ: LA FIESTA EN LA AZOTEA SE CONVIRTIO EN TRAMPA. DERROTA AL GUARDIAN Y LLEVATE LA ROSA.",
+        theme: ThemeId::Tower,
+        width: 3600.0,
+        seed: 211,
+        grounds: vec![(0.0, 3600.0)],
+        platforms: vec![p1(420.0, 160.0, 110.0), p1(820.0, 130.0, 90.0), p1(1250.0, 160.0, 110.0), p1(1700.0, 130.0, 90.0), p1(2150.0, 160.0, 110.0), p1(2600.0, 130.0, 90.0)],
+        hazards: vec![hz(1000.0, 150.0, 8.0, 74.0, HazardKind::Laser(0.0)), hz(2000.0, 150.0, 8.0, 74.0, HazardKind::Laser(1.6))],
+        spawns: vec![sp(500.0, Drone), sp(600.0, Gunner), sp(900.0, Mutant), sp(1100.0, Kamikaze), sp(1400.0, Gunner), sp(1500.0, Drone), sp(1800.0, Mutant), sp(1900.0, Bomber), sp(2300.0, Gunner), sp(2400.0, Drone), sp(2700.0, Brute), sp(2850.0, Mutant), sp(2950.0, Kamikaze)],
+        crates: vec![cr(300.0, Drop::Weapon(Intervention)), cr(700.0, Drop::Health), cr(1300.0, Drop::Weapon(Flamethrower)), cr(1650.0, Drop::Shield), cr(2100.0, Drop::Weapon(Rpg)), cr(2550.0, Drop::Speed), cr(2900.0, Drop::Weapon(Famas)), cr(2950.0, Drop::Health)],
+        checkpoints: vec![1100.0, 2200.0],
+        tag: (2168.0, 144.0),
+        boss: BossKind::Warden,
+        mechanic: Mechanic::None,
+        music: MusicId::L9,
+        boss_music: MusicId::BossFinal,
+        gravity: 1500.0,
+        vehicles: false,
+    });
+
     v
 }
 
