@@ -236,6 +236,11 @@ pub enum Action {
     StoryPrev,
     StorySkip,
     GoHelp,
+    HelpNext,
+    HelpPrev,
+    HelpPage(usize),
+    LevelPageNext,
+    LevelPagePrev,
     GoRanking,
     GoAchievements,
     GoCredits,
@@ -329,7 +334,7 @@ pub struct Player {
     pub prev_y: f32,
     pub shoot_anim: f32,
     pub took_damage: bool,
-    pub weapons_used: [bool; 7],
+    pub weapons_used: [bool; 15],
 }
 
 impl Player {
@@ -369,7 +374,7 @@ impl Player {
             prev_y: GY,
             shoot_anim: 0.0,
             took_damage: false,
-            weapons_used: [false; 7],
+            weapons_used: [false; 15],
         }
     }
     pub fn height(&self) -> f32 {
@@ -624,6 +629,9 @@ pub struct Game {
     pub start_level_idx: usize,
     pub story_start: bool,
     pub story_slide: usize,
+    pub story_t: f32,
+    pub help_page: usize,
+    pub level_page: usize,
 
     // run
     pub run_coop: bool,
@@ -641,7 +649,7 @@ pub struct Game {
     pub level_tags: i32,
     pub level_took_damage: bool,
     pub level_bonus: i32,
-    pub level_weapons_used: [bool; 7],
+    pub level_weapons_used: [bool; 15],
 
     // playing
     pub level: LevelDef,
@@ -683,6 +691,11 @@ pub struct Game {
     pub rank_pos: usize,
     pub name_edit_cd: f32,
 
+    // screen animations (level clear medal, ranking podium, credits autoscroll)
+    pub clear_t: f32,
+    pub rank_t: f32,
+    pub credits_scroll: f32,
+
     // konami
     pub konami_idx: usize,
 
@@ -718,6 +731,9 @@ impl Game {
             start_level_idx: 0,
             story_start: false,
             story_slide: 0,
+            story_t: 0.0,
+            help_page: 0,
+            level_page: 0,
             run_coop: false,
             run_chars: [0, 1],
             score: 0,
@@ -733,7 +749,7 @@ impl Game {
             level_tags: 0,
             level_took_damage: false,
             level_bonus: 0,
-            level_weapons_used: [false; 7],
+            level_weapons_used: [false; 15],
             level,
             bg,
             platforms: Vec::new(),
@@ -768,6 +784,9 @@ impl Game {
             score_saved: false,
             rank_pos: 0,
             name_edit_cd: 0.0,
+            clear_t: 0.0,
+            rank_t: 0.0,
+            credits_scroll: 0.0,
             konami_idx: 0,
             debug_on: false,
             pad_jump_prev: [false, false],
@@ -785,6 +804,12 @@ impl Game {
         }
         self.screen = s;
         self.focus = 0;
+        match s {
+            Screen::LevelClear => self.clear_t = 0.0,
+            Screen::Ranking => self.rank_t = 0.0,
+            Screen::Credits => self.credits_scroll = 0.0,
+            _ => {}
+        }
     }
 
     pub fn toast(&mut self, text: &str, color: u32) {
@@ -812,7 +837,7 @@ impl Game {
         self.run_time = 0.0;
         self.total_kills = 0;
         self.total_time = 0.0;
-        self.level_weapons_used = [false; 7];
+        self.level_weapons_used = [false; 15];
         self.start_level(level_idx, audio, true);
     }
 
@@ -1025,6 +1050,9 @@ impl Game {
     pub fn update(&mut self, dt: f32, audio: &mut AudioEngine, view: &View) {
         self.time += dt;
         self.menu_t += dt;
+        if self.screen == Screen::Story {
+            self.story_t += dt;
+        }
         self.flash_screen = (self.flash_screen - dt).max(0.0);
         self.poll_konami(audio);
         if is_key_pressed(KeyCode::F10) {
@@ -1037,6 +1065,26 @@ impl Game {
         }
         match self.screen {
             Screen::Playing => self.update_playing(dt, audio),
+            Screen::LevelClear => {
+                self.clear_t += dt;
+                self.update_menu(dt, audio);
+            }
+            Screen::Ranking => {
+                self.rank_t += dt;
+                self.update_menu(dt, audio);
+            }
+            Screen::Credits => {
+                // gentle auto-scroll, arrow keys (held) scroll faster
+                self.credits_scroll += dt * 16.0;
+                if is_key_down(KeyCode::Up) || pad_mask(0) & (1 << 12) != 0 {
+                    self.credits_scroll -= 140.0 * dt;
+                }
+                if is_key_down(KeyCode::Down) || pad_mask(0) & (1 << 13) != 0 {
+                    self.credits_scroll += 140.0 * dt;
+                }
+                self.credits_scroll = self.credits_scroll.clamp(0.0, (CREDITS_CONTENT_H - 192.0).max(0.0));
+                self.update_menu(dt, audio);
+            }
             _ => self.update_menu(dt, audio),
         }
         self.sync_music(audio);
@@ -1201,6 +1249,13 @@ impl Game {
         self.update_ebullets(dt, audio);
         self.update_pickups(dt, audio);
         self.update_particles(dt);
+        // decay hit-flash on world props (crates/barrels) so the tint never sticks
+        for c in self.crates.iter_mut() {
+            c.flash = (c.flash - dt).max(0.0);
+        }
+        for b in self.barrels.iter_mut() {
+            b.flash = (b.flash - dt).max(0.0);
+        }
         self.update_texts(dt);
         self.update_static_hazards(dt, audio);
         self.check_checkpoints(audio);
@@ -1525,6 +1580,9 @@ impl Game {
                     (self.rng.next() - 0.5) * wd.spread * 2.0
                 } else if count > 1 {
                     (i as f32 - (count as f32 - 1.0) * 0.5) * wd.spread
+                } else if wd.spread > 0.0 {
+                    // single-shot weapon with a spread cone: random offset within it
+                    (self.rng.next() - 0.5) * wd.spread
                 } else {
                     0.0
                 };
@@ -2560,6 +2618,20 @@ impl Game {
                             }
                         }
                     }
+                    // enemy fire also detonates red barrels (they used to pass straight through)
+                    if !remove {
+                        for bi in 0..self.barrels.len() {
+                            let (bx, by, alive) = {
+                                let bar = &self.barrels[bi];
+                                (bar.x, bar.y, bar.alive)
+                            };
+                            if alive && (b.x - bx).abs() < 11.0 && b.y > by - 22.0 && b.y < by + 2.0 {
+                                self.explode_barrel(bi, audio);
+                                remove = true;
+                                break;
+                            }
+                        }
+                    }
                 }
                 EBKind::Grenade => {
                     b.vy += b.gravity * dt;
@@ -2954,6 +3026,7 @@ impl Game {
             self.screen = Screen::LevelClear;
             self.focus = 0;
             self.score_saved = false;
+            self.clear_t = 0.0;
         }
     }
 
@@ -2968,7 +3041,7 @@ impl Game {
     // ============================================================ PAUSE / QUIT
     pub fn restart_level(&mut self, audio: &mut AudioEngine) {
         self.score = self.level_start_score;
-        self.level_weapons_used = [false; 7];
+        self.level_weapons_used = [false; 15];
         self.start_level(self.level_index, audio, false);
     }
 

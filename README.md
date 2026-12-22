@@ -26,7 +26,7 @@
 
 El **Sindicato del Asfalto** tomó los cinco distritos de Nueva York: cobra peaje en el Bronx, controla el subway, compró la comisaría y puso su torre en el centro. Tres **capos de la tecnología** —con los colores de Google, Apple y NVIDIA— salen a recuperar la ciudad manzana por manzana… y un cuarto personaje secreto, **EL GENTLEMAN**, se suma si conocés el código Konami.
 
-- 🕹️ **Jugabilidad:** correr, saltar, agacharse, apuntar en 8 direcciones, 7 armas, potenciadores, checkpoints y 3 vidas por partida.
+- 🕹️ **Jugabilidad:** correr, saltar, agacharse, apuntar en 8 direcciones (con sprites propios apuntando arriba), **15 armas**, potenciadores, checkpoints y 3 vidas por partida.
 - 🗺️ **10 niveles** con ambientación y mecánica nueva cada uno, cada uno con su **jefe** (el final, de **3 fases**).
 - 👥 **Cooperativo local** para 2 jugadores, controles táctiles, pantalla completa, 10 logros, ranking local y secretos.
 - 🦀 **Rust + macroquad** compilado a WebAssembly: un solo binario `.wasm` con todo el arte, la música y la lógica; sin dependencias externas en runtime.
@@ -36,7 +36,7 @@ El **Sindicato del Asfalto** tomó los cinco distritos de Nueva York: cobra peaj
 - **Fighting Force** (Core Design / Eidos, **PS1, 1997**) es la inspiración declarada: acción urbana, personajes con estilo propio y escenarios callejeros. Acá se toma ese ADN y se lo lleva a un **run & gun 2D** con universo, personajes, sprites, música y escenarios **100 % originales** (no se copió ningún recurso del juego original).
 - **Gentleman Game Jam**: competencia de la comunidad de **Alan / Gentleman Programming** ([gentlemanprogramming.com](https://gentlemanprogramming.com/)), con las consignas de `message.txt` (10 niveles, 3 vidas, 5 armas, 3 personajes, 10 jefes, etc.).
 - **EL GENTLEMAN** usa el personaje pixel art de *Save Developer Day* y la rosa neón de **gentlemanprogramming.com**, la marca de la comunidad.
-- Las **armas** son un homenaje a los nombres de *Call of Duty: Modern Warfare 2* (2009) — SCAR-H, ACR, FAMAS, STRIKER, INTERVENTION, RPG-7 — adaptadas a este juego; el lanzallamas es un guiño al clásico de la saga.
+- Las **15 armas** son un homenaje a *Call of Duty: Modern Warfare 2* (2009) — SCAR-H, ACR, FAMAS, STRIKER, INTERVENTION, RPG-7, M4A1, UMP45, AK-47, TAR-21, WA2000, BARRETT .50, AA-12 y MINIMI — adaptadas a este juego; el lanzallamas es un guiño al clásico de la saga.
 
 ### 📖 La historia (lore)
 
@@ -46,7 +46,7 @@ El **Sindicato del Asfalto** tomó los cinco distritos de Nueva York: cobra peaj
 - **Las marcas GENTLE (el objetivo real):** el Gentleman escondió **diez marcas GENTLE**, una por barrio, antes de desaparecer: juntas forman el mapa hacia **GENTLE HQ**. En cada nivel hay una escondida (el HUD lleva la cuenta con `MARCA x/10`); al recuperar las 10 se abre el **nivel secreto GENTLE HQ**.
 - **Los tres capos:** el Sindicato les cortó las búsquedas, los dispositivos y las gráficas. **EL BUSCADOR**, **EL CORE** y **EL VERDE** salen a recuperarlos… y a romper el asfalto.
 
-La historia se cuenta en **5 láminas ilustradas** (HISTORIA en el menú principal, o como prólogo antes de arrancar la campaña): cada una con su ilustración generada con Nano Banana 3, su texto y puntos de progreso. En la última lámina elegís **cómo te llamamos** (tus iniciales de resistente) y la calle te nombra. Cada nivel tiene su propia introducción y el final tiene epílogo con tu nombre.
+La historia se cuenta en **5 láminas ilustradas y animadas** (HISTORIA en el menú principal, o como prólogo antes de arrancar la campaña): la ilustración entra deslizándose con un zoom lento (Ken Burns), el título pulsa y el texto se escribe a máquina letra por letra; con puntos de progreso animados. En la última lámina elegís **cómo te llamamos** (tus iniciales de resistente) y la calle te nombra. Cada nivel tiene su propia introducción y el final tiene epílogo con tu nombre.
 
 ---
 
@@ -54,6 +54,17 @@ La historia se cuenta en **5 láminas ilustradas** (HISTORIA en el menú princip
 
 | | |
 |---|---|
+| ![Título](media/screenshots/01_title.png) **Título** — arte clave con los 3 capos | ![Selector](media/screenshots/02_character_select.png) **Selector de personajes** — 4 luchadores con poderes de marca |
+| ![Nivel 1](media/screenshots/03_level1_bronx.png) **Nivel 1 · El Bronx** — enemigos y objetos con arte IA | ![Jefe del Bronx](media/screenshots/04_boss_bronx.png) **Jefe · El Matón del Bronx** (sprite IA en juego) |
+| ![Nivel 8](media/screenshots/05_level8_lab.png) **Nivel 8 · Laboratorio Subterráneo** | ![Jefe final](media/screenshots/06_boss_kingpin.png) **Jefe final · El Rey del Sindicato** |
+| ![Nivel completado](media/screenshots/07_level_clear.png) **Nivel completado** — medalla, rango, estrellas y confeti | ![Victoria](media/screenshots/08_victory.png) **Pantalla de victoria** |
+| ![Ranking](media/screenshots/09_ranking.png) **Ranking local** — podio animado | ![Logros](media/screenshots/10_achievements.png) **Logros** — tarjetas con iconos IA |
+| ![Cómo jugar](media/screenshots/11_how_to_play.png) **Cómo jugar** — guía ilustrada (5 páginas) | ![Arsenal](media/screenshots/15_help_arsenal.png) **Guía · Arsenal MW2 (15 armas)** |
+| ![Héroes](media/screenshots/16_help_heroes.png) **Guía · Personajes** | ![Historia](media/screenshots/12_story.png) **Historia ilustrada y animada** |
+| ![Iniciales](media/screenshots/13_story_callsign.png) **Elegí cómo te llamamos** | ![Apuntar arriba](media/screenshots/14_aim_up.png) **Sprites propios al apuntar arriba** |
+| ![Niveles](media/screenshots/17_level_select.png) **Selección de nivel** — páginas con vista previa del fondo | ![Créditos](media/screenshots/18_credits.png) **Créditos** — scroll con arte e info |
+
+---|---|
 | ![Título](media/screenshots/01_title.png) **Título** — arte clave con los 3 capos | ![Selector](media/screenshots/02_character_select.png) **Selector de personajes** — 4 luchadores con poderes de marca |
 | ![Nivel 1](media/screenshots/03_level1_bronx.png) **Nivel 1 · El Bronx** | ![Jefe del Bronx](media/screenshots/04_boss_bronx.png) **Jefe · El Matón del Bronx** |
 | ![Nivel 8](media/screenshots/05_level8_lab.png) **Nivel 8 · Laboratorio Subterráneo** | ![Jefe final](media/screenshots/06_boss_kingpin.png) **Jefe final · El Rey del Sindicato** |
@@ -131,6 +142,16 @@ Correr ✔ · saltar ✔ · agacharse ✔ (y bajar de plataformas con abajo + sa
 | **INTERVENTION** | Láser | Rayo perforante que atraviesa enemigos |
 | **LANZALLAMAS** | Lanzallamas | Cono de fuego a corta distancia |
 | **RPG-7** | Lanzacohetes | Explosión en área (70 de daño) |
+| **M4A1** | Rifle equilibrado | Rápido y preciso, 220 balas |
+| **UMP45** | Subfusil rápido | Cadencia muy alta a corta distancia |
+| **AK-47** | Pesado y potente | 16 de daño por bala, más lento |
+| **TAR-21** | Ráfaga doble | 2 proyectiles por disparo |
+| **WA2000** | Francotirador preciso | Balas perforantes de alto daño |
+| **BARRETT .50** | Antiblindaje perforante | 60 de daño, atraviesa todo en línea |
+| **AA-12** | Escopeta automática | 5 perdigones por disparo, automática |
+| **MINIMI** | Ametralladora ligera | 300 balas con dispersión |
+
+Las 15 armas se reparten en las cajas de los niveles (las 8 nuevas aparecen desde el nivel 1) y se muestran con su icono IA en el HUD y en la guía ilustrada.
 
 **Potenciadores** ✔ velocidad (+35% por 10 s), escudo/protección (8 s), vida extra (+1) y botiquín (+40 vida).
 
@@ -201,9 +222,9 @@ Música retro ✔ (13 pistas chiptune sintetizadas: una por nivel + tema de tít
 
 - **Motor:** Rust + [macroquad](https://macroquad.rs) 0.4. Render a un *render target* de 480×270 con `FilterMode::Nearest`, letterbox calculado por frame y cámara con seguimiento suave (y bloqueo de arena en jefes). Física a 60 Hz con acumulador de tiempo fijo.
 - **Sin assets externos en runtime:** personajes enemigos, jefes, ítems, plataformas, HUD, fuente 5×7 y fondos procedurales de respaldo se dibujan con rectángulos; la música y los SFX se sintetizan a WAV en el arranque y se reproducen con el módulo de audio de macroquad.
-- **Arte IA (Nano Banana 3, todo desde Gemini web):** arte clave del título, 10 fondos de nivel, 4 retratos de personaje, **5 láminas de historia**, 4 sprites de los héroes, **10 sprites de jefes**, **10 sprites de enemigos**, 4 retratos para el HUD y una tira de 7 iconos de armas. Los fondos e ilustraciones se reducen a 512×288 con paleta de 96 colores (`scripts/process_art.py`); los sprites con fondo croma verde se recortan y cuantizan a su altura de juego (`scripts/cut_sprite.py` para piezas únicas, `scripts/cut_sheet.py` para hojas de sprites en cuadrícula). Todo queda embebido en el `.wasm` con `include_bytes!`.
+- **Arte IA (Nano Banana 3, todo desde Gemini web):** arte clave del título, 10 fondos de nivel, 4 retratos de personaje, **5 láminas de historia**, 4 sprites de los héroes + **4 sprites apuntando arriba**, **10 sprites de jefes**, **10 sprites de enemigos**, 4 retratos para el HUD, **15 iconos de armas**, **4 ilustraciones de la guía**, **12 iconos de logros**, banner de ranking, **barril explosivo** y **5 iconos de objetos** (botiquín, botas, escudo, vida, caja). Los fondos e ilustraciones se reducen a 512×288 con paleta de 96 colores (`scripts/process_art.py`); los sprites con fondo croma verde se recortan y cuantizan a su altura de juego (`scripts/cut_sprite.py` para piezas únicas, `scripts/cut_sheet.py` para hojas de sprites en cuadrícula). Todo queda embebido en el `.wasm` con `include_bytes!`.
 - **Persistencia:** ranking, logros, tags encontrados, nivel máximo desbloqueado, iniciales y ajuste de sonido en `localStorage` (en nativo, archivo `.sav`). Puente propio de `localStorage` en `web/mq_js_bundle.js` (sin wasm-bindgen).
-- **Tests:** 20 tests unitarios de integridad de datos (`cargo test`): niveles, jefes, armas, personajes, logros y ranking.
+- **Tests:** 21 tests unitarios de integridad de datos (`cargo test`): niveles, jefes, 15 armas, personajes, logros y ranking.
 
 ### Estructura
 

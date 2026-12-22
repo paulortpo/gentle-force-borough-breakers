@@ -65,6 +65,17 @@ pub fn sprite(char_idx: usize) -> Option<Texture2D> {
     cached(key, bytes)
 }
 
+/// Aim-up pose: same hero facing RIGHT with the weapon raised pointing UP.
+pub fn sprite_up(char_idx: usize) -> Option<Texture2D> {
+    let (key, bytes): (&'static str, &'static [u8]) = match char_idx {
+        0 => ("spr_google_up", include_bytes!("../art/spr_google_up.png")),
+        1 => ("spr_apple_up", include_bytes!("../art/spr_apple_up.png")),
+        2 => ("spr_nvidia_up", include_bytes!("../art/spr_nvidia_up.png")),
+        _ => ("spr_gentleman_up", include_bytes!("../art/spr_gentleman_up.png")),
+    };
+    cached(key, bytes)
+}
+
 pub fn boss_splash(kind: crate::data::BossKind) -> Option<Texture2D> {
     use crate::data::BossKind::*;
     let (key, bytes): (&'static str, &'static [u8]) = match kind {
@@ -78,6 +89,17 @@ pub fn boss_splash(kind: crate::data::BossKind) -> Option<Texture2D> {
         Mutant => ("boss_mutant", include_bytes!("../art/boss_mutant.png")),
         Warden => ("boss_warden", include_bytes!("../art/boss_warden.png")),
         Kingpin => ("boss_kingpin", include_bytes!("../art/boss_kingpin.png")),
+    };
+    cached(key, bytes)
+}
+
+/// Illustrated guide pages: 0 controls, 1 weapons, 2 powerups, 3 tips art.
+pub fn help_art(n: usize) -> Option<Texture2D> {
+    let (key, bytes): (&'static str, &'static [u8]) = match n {
+        0 => ("help_controls", include_bytes!("../art/help_controls.png")),
+        1 => ("help_weapons", include_bytes!("../art/help_weapons.png")),
+        2 => ("help_powerups", include_bytes!("../art/help_powerups.png")),
+        _ => ("help_tips", include_bytes!("../art/help_tips.png")),
     };
     cached(key, bytes)
 }
@@ -120,10 +142,34 @@ pub fn hud_portrait(char_idx: usize) -> Option<Texture2D> {
     cached(key, bytes)
 }
 
-/// Strip of 7 equal cells (one per weapon, in WeaponKind/ALL_WEAPONS order:
-/// SCAR-H, ACR, FAMAS, STRIKER, INTERVENTION, LANZALLAMAS, RPG-7).
+/// Strip of 15 equal cells (one per weapon, in WeaponKind/ALL_WEAPONS order:
+/// SCAR-H, ACR, FAMAS, STRIKER, INTERVENTION, LANZALLAMAS, RPG-7, M4A1, UMP45,
+/// AK-47, TAR-21, WA2000, BARRETT .50, AA-12, MINIMI).
 pub fn weapon_icons() -> Option<Texture2D> {
     cached("wicons", include_bytes!("../art/wicons.png"))
+}
+
+/// Achievement icon sheet: 124x72, 4 columns x 3 rows of 31x24 cells
+/// (icon i = row i/4, col i%4, in ACHIEVEMENTS order).
+pub fn ach_icons() -> Option<Texture2D> {
+    cached("ach_icons", include_bytes!("../art/ach_icons.png"))
+}
+
+/// Ranking screen banner art (512x288, shown cropped as a wide header banner).
+pub fn ranking_bg() -> Option<Texture2D> {
+    cached("ranking_bg", include_bytes!("../art/ranking_bg.png"))
+}
+
+/// Red explosive barrel (16x22; current placeholder file is 13x22 and gets
+/// scaled to the 16x22 dest in draw_world).
+pub fn barrel() -> Option<Texture2D> {
+    cached("obj_barrel", include_bytes!("../art/obj_barrel.png"))
+}
+
+/// Pickup sheet: 5 cells in a row of 16x16 (0 medkit, 1 speed boots, 2 shield,
+/// 3 life heart, 4 weapon crate).
+pub fn pickup_sheet() -> Option<Texture2D> {
+    cached("obj_pickups", include_bytes!("../art/obj_pickups.png"))
 }
 
 pub fn enemy_sprite(kind: crate::data::EnemyKind) -> Option<Texture2D> {

@@ -1312,15 +1312,11 @@ pub fn draw_boss(b: &Boss, t: f32, cam_x: f32, target: Option<(f32, f32)>) {
     if let Some(tex) = crate::art::boss_sprite(b.kind) {
         let w = tex.width();
         let h = tex.height();
-        let mut col = if flash { WHITE } else { rgb(0xFFFFFF) };
-        col.a = alpha;
+        // hit flash tints the sprite itself (>1.0 brightens texels toward white)
+        let col = if flash { Color::new(2.4, 2.4, 2.4, alpha) } else { Color::new(1.0, 1.0, 1.0, alpha) };
         let dx = x - w * 0.5;
         let dy = y - h;
         draw_texture_ex(&tex, dx, dy, col, DrawTextureParams { dest_size: Some(vec2(w, h)), flip_x: b.facing < 0, ..Default::default() });
-        if flash {
-            // white flash overlay, same condition as the procedural body
-            draw_rectangle(dx, dy, w, h, rgba(0xFFFFFF, alpha));
-        }
         // muzzle flash when the boss fires (only the bosses whose procedural art draws one)
         if b.muzzle > 0.0 && matches!(b.kind, BossKind::Sniper | BossKind::Mech | BossKind::Kingpin) {
             let mx = x + facing * (w * 0.5 - 2.0);

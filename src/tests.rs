@@ -115,8 +115,8 @@ fn levels_boss_music_assigned() {
 // ============================================================ WEAPONS
 
 #[test]
-fn weapons_seven_defs_and_required_categories() {
-    assert_eq!(WEAPON_DEFS.len(), 7, "expected exactly 7 weapon defs");
+fn weapons_fifteen_defs_and_required_categories() {
+    assert_eq!(WEAPON_DEFS.len(), 15, "expected exactly 15 weapon defs");
     let has = |k: WeaponKind| WEAPON_DEFS.iter().any(|w| w.kind == k);
 
     // Conventional shot: Scar or Acr.
@@ -129,10 +129,32 @@ fn weapons_seven_defs_and_required_categories() {
     assert!(has(WeaponKind::Flamethrower), "no flamethrower");
     // Rocket launcher: RPG.
     assert!(has(WeaponKind::Rpg), "no rocket launcher (RPG)");
+    // MW2-inspired additions.
+    assert!(has(WeaponKind::M4), "no M4A1");
+    assert!(has(WeaponKind::Ump), "no UMP45");
+    assert!(has(WeaponKind::Ak), "no AK-47");
+    assert!(has(WeaponKind::Tar), "no TAR-21");
+    assert!(has(WeaponKind::Wa2000), "no WA2000");
+    assert!(has(WeaponKind::Barrett), "no BARRETT .50");
+    assert!(has(WeaponKind::Aa12), "no AA-12");
+    assert!(has(WeaponKind::Minimi), "no MINIMI");
 
     for w in &WEAPON_DEFS {
         assert!(!w.cat.is_empty(), "weapon {} has empty category", w.name);
     }
+}
+
+#[test]
+fn weapons_all_kinds_have_defs_in_strip_order_and_unique_names() {
+    assert_eq!(ALL_WEAPONS.len(), WEAPON_DEFS.len(), "ALL_WEAPONS and WEAPON_DEFS must cover the same weapons");
+    for (i, k) in ALL_WEAPONS.iter().enumerate() {
+        assert_eq!(WEAPON_DEFS[i].kind, *k, "WEAPON_DEFS[{}] kind {:?} != ALL_WEAPONS[{}] {:?} (icon strip order)", i, WEAPON_DEFS[i].kind, i, k);
+    }
+    let mut names: Vec<&str> = WEAPON_DEFS.iter().map(|w| w.name).collect();
+    let total = names.len();
+    names.sort_unstable();
+    names.dedup();
+    assert_eq!(names.len(), total, "weapon names must be unique, got {:?}", names);
 }
 
 #[test]

@@ -330,8 +330,8 @@ pub fn draw_enemy(e: &EnemyDraw) {
         let w = tex.width();
         let h = tex.height();
         let alpha = if e.state == EST_DEAD { (1.0 - e.dead_t / 0.8).max(0.0) } else { 1.0 };
-        let mut col = if e.flash { WHITE } else { rgb(0xFFFFFF) };
-        col.a = alpha;
+        // hit flash tints the sprite itself (>1.0 brightens texels toward white)
+        let col = if e.flash { Color::new(2.4, 2.4, 2.4, alpha) } else { Color::new(1.0, 1.0, 1.0, alpha) };
         let bottom = if e.kind == EnemyKind::Drone {
             e.y + 3.0 + (e.t * 6.0 + e.seed).sin() * 1.5 // procedural drone floats, body bottom ~y+3+bob
         } else {
@@ -340,9 +340,6 @@ pub fn draw_enemy(e: &EnemyDraw) {
         let dx = e.x - w * 0.5;
         let dy = bottom - h;
         draw_texture_ex(&tex, dx, dy, col, DrawTextureParams { dest_size: Some(vec2(w, h)), flip_x: e.facing < 0, ..Default::default() });
-        if e.flash {
-            draw_rectangle(dx, dy, w, h, rgba(0xFFFFFF, alpha));
-        }
         if e.muzzle > 0.0 {
             let fx = e.x + if e.facing >= 0 { w * 0.5 - 1.0 } else { -(w * 0.5 - 1.0) };
             let fy = bottom - h * 0.6;
@@ -474,6 +471,14 @@ pub fn weapon_letter(k: WeaponKind) -> &'static str {
         WeaponKind::Intervention => "I",
         WeaponKind::Flamethrower => "L",
         WeaponKind::Rpg => "R",
+        WeaponKind::M4 => "M",
+        WeaponKind::Ump => "U",
+        WeaponKind::Ak => "K",
+        WeaponKind::Tar => "T",
+        WeaponKind::Wa2000 => "W",
+        WeaponKind::Barrett => "B",
+        WeaponKind::Aa12 => "S",
+        WeaponKind::Minimi => "N",
     }
 }
 
@@ -492,6 +497,34 @@ pub fn draw_pickup(x: f32, y: f32, drop: Drop, t: f32, seed: f32) {
     let bob = ((t * 4.0 + seed).sin() * 2.0).round();
     let px = x.round();
     let py = y.round() + bob;
+    // sprite sheet variant (obj_pickups.png): one 16x16 cell per drop kind
+    if let Some(tex) = crate::art::pickup_sheet() {
+        let cw = tex.width() / 5.0;
+        let cell = match drop {
+            Drop::Health => 0.0,
+            Drop::Speed => 1.0,
+            Drop::Shield => 2.0,
+            Drop::Life => 3.0,
+            Drop::Weapon(_) => 4.0,
+        };
+        if let Drop::Weapon(_) = drop {
+            draw_rectangle(px - 9.0, y.round() + 8.0, 18.0, 3.0, rgba(0x000000, 0.35));
+        }
+        draw_texture_ex(&tex, px - 8.0, py - 8.0, WHITE, DrawTextureParams {
+            source: Some(Rect::new(cell * cw, 0.0, cw, tex.height())),
+            dest_size: Some(vec2(16.0, 16.0)),
+            ..Default::default()
+        });
+        if let Drop::Weapon(k) = drop {
+            let col = weapon_def(k).color;
+            font::text_c(weapon_letter(k), px, py - 3.0, rgb(col), 1.0);
+            if (t * 6.0).sin() > 0.6 {
+                draw_rectangle(px + 8.0, py - 10.0, 2.0, 2.0, WHITE);
+                draw_rectangle(px - 10.0, py + 2.0, 2.0, 2.0, WHITE);
+            }
+        }
+        return;
+    }
     match drop {
         Drop::Weapon(k) => {
             let wd = weapon_def(k);

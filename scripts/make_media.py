@@ -18,19 +18,23 @@ def crop_game(path):
 # ---------------- screenshots (2x nearest upscale, crisp pixel art) ----------------
 STILLS = [
     ("v2_title.png", "01_title.png"),
-    ("v2_select.png", "02_character_select.png"),
-    ("v2_move.png", "03_level1_bronx.png"),
+    ("w_select.png", "02_character_select.png"),
+    ("w_play3.png", "03_level1_bronx.png"),
     ("v3_boss_fight.png", "04_boss_bronx.png"),
     ("shot_level8.png", "05_level8_lab.png"),
     ("shot_boss10.png", "06_boss_kingpin.png"),
-    ("shot_clear.png", "07_level_clear.png"),
+    ("w_clear2.png", "07_level_clear.png"),
     ("shot_victory.png", "08_victory.png"),
-    ("shot_ranking.png", "09_ranking.png"),
-    ("shot_achievements.png", "10_achievements.png"),
-    ("shot_help.png", "11_how_to_play.png"),
-    ("v2_story1.png", "12_story.png"),
+    ("w_ranking2.png", "09_ranking.png"),
+    ("w_logros.png", "10_achievements.png"),
+    ("w_help0.png", "11_how_to_play.png"),
+    ("w_story1b.png", "12_story.png"),
     ("v2_story5.png", "13_story_callsign.png"),
-    ("v3_aimup.png", "14_aim_up.png"),
+    ("w_aimup.png", "14_aim_up.png"),
+    ("w_help1.png", "15_help_arsenal.png"),
+    ("w_help3.png", "16_help_heroes.png"),
+    ("w_levels0.png", "17_level_select.png"),
+    ("w_credits1.png", "18_credits.png"),
 ]
 for src, dst in STILLS:
     p = os.path.join(CAP, src)
