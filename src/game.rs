@@ -1064,6 +1064,24 @@ impl Game {
         }
         self.pad_start_prev = pad_start;
         // ---- debug / test keys (undocumented, handy for checking every screen fast) ----
+        if is_key_pressed(KeyCode::F4) {
+            // debug: matar a un jugador (una vida) para probar respawn en checkpoint
+            for pi in 0..self.players.len() {
+                if !self.players[pi].out && !self.players[pi].dead {
+                    self.players[pi].invuln = 0.0;
+                    self.players[pi].shield = 0.0;
+                    self.kill_player(pi, false, audio);
+                    break;
+                }
+            }
+        }
+        if is_key_pressed(KeyCode::F5) {
+            // debug: dañar al jefe un 20% de su vida máxima (probar fases)
+            let dmg = self.boss.as_ref().map(|b| b.max_hp * 0.2).unwrap_or(0.0);
+            if self.boss.is_some() && dmg > 0.0 {
+                self.damage_boss(dmg, 0.0, false, audio);
+            }
+        }
         if is_key_pressed(KeyCode::F6) {
             let tx = self.level.boss_trigger_x() + 30.0;
             self.cam_x = self.level.arena_x();
@@ -1213,7 +1231,13 @@ impl Game {
             if cnt == 0 {
                 self.cam_x
             } else {
-                let focus = sum / cnt as f32;
+                let look = if cnt == 1 {
+                    let f = self.players.iter().find(|p| !p.out && !p.dead).map(|p| p.facing).unwrap_or(1);
+                    f as f32 * 38.0
+                } else {
+                    0.0
+                };
+                let focus = sum / cnt as f32 + look;
                 let mut c = clampf(focus - VIEW_W * 0.5, 0.0, self.level.width - VIEW_W);
                 if cnt > 1 {
                     if maxx - c > VIEW_W - 24.0 {
@@ -1324,6 +1348,10 @@ impl Game {
             }
         }
 
+        // variable jump height: releasing the jump button early cuts the rise
+        if !inp.jump_down && p.vy < -230.0 && !lowg {
+            p.vy = -230.0;
+        }
         // gravity
         p.vy += self.level.gravity * dt;
         if p.vy > 900.0 {
@@ -1447,8 +1475,11 @@ impl Game {
         let cd = *char_def(p.char_id);
         let aim = p.aim;
         let base_angle = aim.y.atan2(aim.x);
-        let ox = p.x + aim.x * 10.0 + if aim.y != 0.0 { p.facing as f32 * 3.0 } else { 0.0 };
-        let oy = p.y - (if p.crouching { 15.0 } else { 21.0 }) + aim.y * 8.0;
+        // the in-game sprites hold the gun at shoulder height (~80% of the 41px sprite), so the muzzle
+        // sits at p.y - 32 standing / p.y - 23 crouching, at the barrel tip
+        let (muzzle_y, reach) = if p.crouching { (p.y - 23.0, 14.0) } else { (p.y - 32.0, 16.0) };
+        let ox = p.x + aim.x * reach + if aim.y != 0.0 { p.facing as f32 * 5.0 } else { 0.0 };
+        let oy = muzzle_y + aim.y * 10.0;
 
         // Google ability: SCAR-H fires a 4-colour fan
         if p.char_id == CharId::Google && p.weapon == WeaponKind::Scar {

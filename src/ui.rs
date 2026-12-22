@@ -419,7 +419,7 @@ impl Game {
         for line in [
             "ROMPE CAJAS PARA ARMAS Y POTENCIADORES.",
             "BUSCA EL GRAFITI SECRETO GENTLE EN CADA NIVEL: +500.",
-            "EL ESCUDO DEL BRUTO BLOQUEA BALAS DE FRENTE: USA COHETES, LASER O PEGALE POR LA ESPALDA.",
+            "BRUTOS: EL ESCUDO BLOQUEA BALAS DE FRENTE. USA COHETES O LASER.",
             "LAS BANDERAS ROSAS SON CHECKPOINTS.",
         ] {
             y = font::text_wrap(line, 18.0, y, 208.0, muted, 1.0, 8.0) + 2.0;
@@ -599,7 +599,11 @@ impl Game {
         let saved_label = if self.score_saved { "GUARDADO!" } else { "GUARDAR PUNTAJE" };
         self.button(160.0, 180.0, 160.0, 18.0, saved_label, Action::SaveScore, true, self.score_saved);
         if self.score_saved {
-            font::text_c(&format!("PUESTO #{} EN EL RANKING LOCAL", self.rank_pos.max(1)), 240.0, 204.0, rgb(0x6BFF6B), 1.0);
+            if self.rank_pos > 0 {
+                font::text_c(&format!("PUESTO #{} EN EL RANKING LOCAL", self.rank_pos), 240.0, 204.0, rgb(0x6BFF6B), 1.0);
+            } else {
+                font::text_c("FUERA DEL TOP 10 DEL RANKING", 240.0, 204.0, rgb(0xFFD23F), 1.0);
+            }
         } else if self.score <= 0 {
             font::text_c("PUNTAJE 0: NADIE VA A RECORDARTE ASI.", 240.0, 204.0, rgb(0xA7A3C9), 1.0);
         }
@@ -628,7 +632,11 @@ impl Game {
         let saved_label = if self.score_saved { "GUARDADO!" } else { "GUARDAR PUNTAJE" };
         self.button(160.0, y + 128.0, 160.0, 18.0, saved_label, Action::SaveScore, true, self.score_saved);
         if self.score_saved {
-            font::text_c(&format!("PUESTO #{} EN EL RANKING LOCAL", self.rank_pos.max(1)), 240.0, y + 152.0, rgb(0x6BFF6B), 1.0);
+            if self.rank_pos > 0 {
+                font::text_c(&format!("PUESTO #{} EN EL RANKING LOCAL", self.rank_pos), 240.0, y + 152.0, rgb(0x6BFF6B), 1.0);
+            } else {
+                font::text_c("FUERA DEL TOP 10 DEL RANKING", 240.0, y + 152.0, rgb(0xFFD23F), 1.0);
+            }
         }
         self.button(140.0, y + 162.0, 200.0, 18.0, "MENU PRINCIPAL", Action::ToTitle, false, false);
     }
@@ -825,10 +833,13 @@ impl Game {
                         draw_rectangle(dx, dy, target_w, target_h, rgba(0xFFFFFF, 0.55));
                     }
                     if p.muzzle > 0.0 {
-                        let mx = (p.x + p.aim.x * 16.0 - cam).round();
-                        let my = (p.y - (if p.crouching { 16.0 } else { 24.0 }) + p.aim.y * 10.0).round();
+                        let reach = if p.crouching { 14.0 } else { 16.0 };
+                        let my0 = if p.crouching { p.y - 23.0 } else { p.y - 32.0 };
+                        let mx = (p.x + p.aim.x * (reach + 4.0) + if p.aim.y != 0.0 { p.facing as f32 * 5.0 } else { 0.0 } - cam).round();
+                        let my = (my0 + p.aim.y * 12.0).round();
                         draw_rectangle(mx - 2.0, my - 2.0, 5.0, 5.0, rgb(0xFFF3A0));
                         draw_rectangle(mx - 1.0, my - 1.0, 3.0, 3.0, rgb(0xFFD23F));
+                        draw_rectangle(mx, my, 1.0, 1.0, rgb(0xFFFFFF));
                     }
                     drew_sprite = true;
                 }
@@ -872,6 +883,9 @@ impl Game {
                 draw_line(bx - dx, b.y - dy, bx, b.y, b.size, rgba(b.color, 0.45));
                 draw_line(bx - dx * 0.6, b.y - dy * 0.6, bx, b.y, 1.5, rgb(0xFFFFFF));
             } else {
+                let tail_x = bx - b.vx * 0.018;
+                let tail_y = b.y - b.vy * 0.018;
+                draw_line(tail_x, tail_y, bx, b.y, b.size * 0.8, rgba(b.color, 0.45));
                 draw_rectangle(bx - b.size * 0.5, b.y - b.size * 0.5, b.size, b.size, rgb(b.color));
                 draw_rectangle(bx - 0.5, b.y - 0.5, 1.5, 1.5, rgb(0xFFFFFF));
             }
@@ -1046,7 +1060,7 @@ impl Game {
             font::text_r(&format!("TAGS {}", self.level_tags), 476.0, 20.0, rgb(0xB8B4DA), 1.0);
         } else {
             // tags indicator small
-            font::text(&format!("TAG {}", if self.tag.taken { "OK" } else { "--" }), 150.0, 11.0, rgb(0x2DE2E6), 1.0);
+            font::text(&format!("TAG {}", if self.tag.taken { "OK" } else { "--" }), 204.0, 11.0, rgb(0x2DE2E6), 1.0);
         }
 
         // boss bar
