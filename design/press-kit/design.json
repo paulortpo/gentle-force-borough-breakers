@@ -1,0 +1,28 @@
+{
+  "title": "Gentle Force press kit",
+  "brief": "Press kit / presentación profesional de Gentle Force: Borough Breakers (run & gun 2D en Rust + WebAssembly para la Gentleman Game Jam) en tres direcciones visuales claramente distintas, con la paleta real del juego (navy, cyan, amarillo, rosa, verde) y contenido verificable del README.",
+  "feature": "odd/tasks/gentle-force.md",
+  "artboards": [
+    {
+      "file": "01-neon-arcade.html",
+      "title": "Neon arcade",
+      "tradeoff": "Máximo impacto de póster arcade neón (navy + magenta/cyan/amarillo); la información va en bloques densos y es menos escaneable que una ficha.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-zine-editorial.html",
+      "title": "Zine editorial",
+      "tradeoff": "Narrativa tipo prensa impresa (crema/tinta/rojo) con columnas, citas del lore y láminas; emotiva y con historia, pero menos densa en datos y con capturas oscuras sobre papel claro.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-press-grid.html",
+      "title": "Press grid",
+      "tradeoff": "Ficha estructurada optimizada para escaneo de prensa y jurado (fact sheet, tablas, galería); la más útil y la menos vistosa como póster.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

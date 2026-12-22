@@ -704,6 +704,8 @@ pub struct Game {
     pub pad_jump_prev: [bool; 2],
     pub pad_start_prev: bool,
     pub pad_mask_prev: u32,
+    /// last mouse position in logical coordinates (hover-focus only applies when the mouse moves)
+    pub hover_pos: (f32, f32),
     pub rng: Rng,
     pub rng_ui: Rng,
 }
@@ -792,6 +794,7 @@ impl Game {
             pad_jump_prev: [false, false],
             pad_start_prev: false,
             pad_mask_prev: 0,
+            hover_pos: (-999.0, -999.0),
             rng: Rng::new(1337),
             rng_ui: Rng::new(4242),
         }

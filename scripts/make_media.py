@@ -48,8 +48,9 @@ for src, dst in STILLS:
 
 # ---------------- trailer (animated gif + webp) ----------------
 CLIPS = [
-    ("tr_title", 10), ("tr_story", 14), ("tr_select", 10), ("tr_l1", 30),
-    ("tr_boss1", 22), ("tr_lab", 22), ("tr_king", 18), ("tr_win", 10),
+    ("tr_title", 10), ("tr_story", 14), ("tr_story2", 12), ("tr_select", 10),
+    ("tr_l1", 30), ("tr_boss1", 22), ("tr_clear", 14), ("tr_help", 8),
+    ("tr_levels", 8), ("tr_credits", 8), ("tr_win", 10),
 ]
 frames = []
 for prefix, n in CLIPS:
@@ -71,7 +72,7 @@ if frames:
     frames[0].save(webp, save_all=True, append_images=frames[1:], duration=100, loop=0, quality=72, method=4)
     print("trailer.webp", os.path.getsize(webp) // 1024, "KB")
     # contact sheet for a quick visual check
-    idx = [0, 10, 20, 35, 45, 58, 70, 82, 92, 104, 114, 123]
+    idx = [2, 16, 30, 42, 52, 68, 84, 96, 110, 120, 130, 140]
     sheet = Image.new("RGB", (480 * 3 // 2 * 2, 270 * 2), (10, 10, 20))
     sheet = Image.new("RGB", (480 * 3, 270 * 4), (10, 10, 20))
     for k, i in enumerate(idx[:12]):

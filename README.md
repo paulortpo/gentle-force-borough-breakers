@@ -8,7 +8,7 @@
 [![Repo](https://img.shields.io/badge/GitHub-paulortpo%2Fgentle--force-2de2e6?style=for-the-badge&logo=github)](https://github.com/paulortpo/gentle-force-borough-breakers)
 [![Rust](https://img.shields.io/badge/Rust-1.100-ffd23f?style=for-the-badge&logo=rust&logoColor=black)](https://www.rust-lang.org/)
 [![macroquad](https://img.shields.io/badge/macroquad-0.4-9b5cff?style=for-the-badge)](https://macroquad.rs/)
-[![Gentleman Game Jam](https://img.shields.io/badge/Gentleman_Game_Jam-2025-ff3d8b?style=for-the-badge)](https://gentlemanprogramming.com/)
+[![Gentleman Game Jam](https://img.shields.io/badge/Gentleman_Game_Jam-2026-ff3d8b?style=for-the-badge)](https://gentlemanprogramming.com/)
 
 **Inspirado en Fighting Force (PS1, 1997) · Hecho para la Gentleman Game Jam de la comunidad de Alan / Gentleman Programming**
 
@@ -87,6 +87,20 @@ La historia se cuenta en **5 láminas ilustradas y animadas** (HISTORIA en el me
 | ![Guardián Cero-G](art/boss_warden.png) **Guardián Cero-G** | ![El Rey del Sindicato](art/boss_kingpin.png) **El Rey del Sindicato** |
 
 Cada jefe aparece con su **carta de presentación** al entrar en la arena (arte generado con Nano Banana 3 y reducido a pixel art 512×288).
+
+---
+
+## 🎨 Press kit y diseño
+
+Tres direcciones de presentación hechas con **gentle design** (artboards HTML autocontenidos: CSS/JS/SVG en línea, fuentes del sistema, sin dependencias externas) en `design/press-kit/`:
+
+| Dirección | Archivo | Idea |
+|---|---|---|
+| **Neon arcade** | `design/press-kit/01-neon-arcade.html` | Póster arcade oscuro: título neón, arte clave, los 4 héroes con retratos IA, arsenal y barrios |
+| **Zine editorial** | `design/press-kit/02-zine-editorial.html` | Revista impresa crema/tinta/rojo: columnas, citas del lore, láminas de capturas y veredicto |
+| **Press grid** | `design/press-kit/03-press-grid.html` | Ficha estructurada para prensa y jurado: fact sheet, tabla de armas, galería y créditos |
+
+Cada artboard embebe 4 capturas/retratos reales en base64 y declara su tradeoff en `design/press-kit/design.json`. Se abren directo en el navegador (doble clic en el HTML) o desde el canvas de Gentle (`/gentle:design open press-kit`).
 
 ---
 
@@ -279,4 +293,4 @@ cargo test
 
 ## 📄 Licencia
 
-[MIT](LICENSE) © 2025 paulortpo
+[MIT](LICENSE) © 2026 paulortpo

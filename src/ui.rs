@@ -1829,6 +1829,41 @@ impl Game {
                 return;
             }
         }
+        if self.screen == Screen::Select {
+            // Left/Right cycle the hero cards; Up/Down cycle the action buttons (mode, turns, VOLVER,
+            // A LA CALLE!); Enter activates the focused item.
+            if is_key_pressed(KeyCode::Right) || pad_pressed & (1 << 15) != 0 {
+                self.focus = self.select_card_focus(1);
+                audio.sfx("menu");
+                return;
+            }
+            if is_key_pressed(KeyCode::Left) || pad_pressed & (1 << 14) != 0 {
+                self.focus = self.select_card_focus(-1);
+                audio.sfx("menu");
+                return;
+            }
+            if is_key_pressed(KeyCode::Down) || pad_pressed & (1 << 13) != 0 {
+                self.focus = self.select_button_focus(1);
+                audio.sfx("menu");
+                return;
+            }
+            if is_key_pressed(KeyCode::Up) || pad_pressed & (1 << 12) != 0 {
+                self.focus = self.select_button_focus(-1);
+                audio.sfx("menu");
+                return;
+            }
+            if is_key_pressed(KeyCode::Enter) || is_key_pressed(KeyCode::Space) || pad_pressed & 1 != 0 {
+                if let Some((_, act)) = self.ui_buttons.get(self.focus) {
+                    let a = *act;
+                    self.activate(a, audio);
+                }
+                return;
+            }
+            if is_key_pressed(KeyCode::Escape) || pad_pressed & 2 != 0 {
+                self.activate(Action::Back, audio);
+                return;
+            }
+        }
         if self.screen == Screen::GameOver || self.screen == Screen::Victory {
             if pad_pressed & (1 << 14) != 0 {
                 self.initial_slot = (self.initial_slot + 2) % 3;
@@ -1902,11 +1937,11 @@ impl Game {
         let pad_next = pad_pressed & ((1 << 13) | (1 << 15)) != 0;
         let pad_prev = pad_pressed & ((1 << 12) | (1 << 14)) != 0;
         if is_key_pressed(KeyCode::Down) || is_key_pressed(KeyCode::Right) || is_key_pressed(KeyCode::Tab) || pad_next {
-            self.focus = (self.focus + 1) % count;
+            self.focus = self.next_focus(1);
             audio.sfx("menu");
         }
         if is_key_pressed(KeyCode::Up) || is_key_pressed(KeyCode::Left) || pad_prev {
-            self.focus = (self.focus + count - 1) % count;
+            self.focus = self.next_focus(-1);
             audio.sfx("menu");
         }
         if is_key_pressed(KeyCode::Enter) || is_key_pressed(KeyCode::Space) || pad_pressed & 1 != 0 {
@@ -1919,10 +1954,75 @@ impl Game {
         }
     }
 
+    /// Index range of the four hero cards on the character select screen (1P: 2..6, coop: 4..8).
+    fn select_cards_range(&self) -> (usize, usize) {
+        let start = if self.coop { 4 } else { 2 };
+        (start, start + 4)
+    }
+
+    /// Cycle the hero cards with Left/Right (skipping locked cards that were not pushed).
+    fn select_card_focus(&self, dir: i32) -> usize {
+        let (start, end) = self.select_cards_range();
+        let count = self.ui_buttons.len();
+        let n = (end - start) as i32;
+        let cur = if self.focus >= start && self.focus < end { (self.focus - start) as i32 } else if dir > 0 { -1 } else { 0 };
+        for k in 1..=n {
+            let idx = ((cur + dir * k).rem_euclid(n)) as usize + start;
+            if idx < count {
+                return idx;
+            }
+        }
+        start
+    }
+
+    /// Cycle the action buttons (mode buttons, P1/P2 turn buttons, VOLVER, A LA CALLE!) with Up/Down.
+    fn select_button_focus(&self, dir: i32) -> usize {
+        let (start, end) = self.select_cards_range();
+        let count = self.ui_buttons.len();
+        let mut order: Vec<usize> = (0..start.min(count)).collect();
+        order.extend((end.min(count))..count);
+        if order.is_empty() {
+            return 0;
+        }
+        if let Some(pos) = order.iter().position(|&i| i == self.focus) {
+            return order[((pos as i32 + dir).rem_euclid(order.len() as i32)) as usize];
+        }
+        // from a card: Down -> first action button after the cards (VOLVER), Up -> last before them
+        if dir > 0 {
+            order.iter().copied().find(|&i| i >= end).unwrap_or(order[0])
+        } else {
+            *order.iter().rev().find(|&&i| i < start).unwrap_or(&order[0])
+        }
+    }
+
+    /// Next/previous keyboard-focusable button, skipping the < > page arrows on the level select
+    /// (they are mouse-only; the keyboard flips pages with Left/Right).
+    fn next_focus(&self, dir: i32) -> usize {
+        let count = self.ui_buttons.len();
+        if count == 0 {
+            return 0;
+        }
+        let skip = |i: usize| -> bool {
+            self.screen == Screen::Levels && matches!(self.ui_buttons[i].1, Action::LevelPagePrev | Action::LevelPageNext)
+        };
+        let mut f = self.focus.min(count - 1);
+        for _ in 0..count {
+            f = ((f as i32 + dir + count as i32) % count as i32) as usize;
+            if !skip(f) {
+                return f;
+            }
+        }
+        f
+    }
+
     pub fn handle_pointer(&mut self, view: &View, audio: &mut AudioEngine) {
         let mut click: Option<(f32, f32)> = None;
         let (mx, my) = mouse_position();
         let (lx, ly) = view.to_logical(mx, my);
+        // hover-focus only when the mouse actually moved: a resting pointer (e.g. where the user
+        // last clicked) must never steal the keyboard focus every frame
+        let mouse_moved = (lx - self.hover_pos.0).abs() > 1.5 || (ly - self.hover_pos.1).abs() > 1.5;
+        self.hover_pos = (lx, ly);
         if is_mouse_button_pressed(MouseButton::Left) {
             click = Some((lx, ly));
         }
@@ -1940,16 +2040,11 @@ impl Game {
                     break;
                 }
             }
-        } else if self.screen != Screen::Playing {
-            for i in 0..self.ui_buttons.len() {
-                let (r, _) = self.ui_buttons[i];
-                if lx >= r.x && lx <= r.x + r.w && ly >= r.y && ly <= r.y + r.h {
-                    if self.focus != i {
-                        self.focus = i;
-                    }
-                    break;
-                }
-            }
+        } else if self.screen != Screen::Playing && mouse_moved && false {
+            // Hover-focus disabled on purpose: a pointer resting over a button (e.g. right after a
+            // click) was stealing the keyboard focus every frame and broke arrow/Enter navigation.
+            // Mouse users click directly; the focus ring follows the keyboard and clicks only.
+            let _ = (lx, ly);
         }
     }
 
@@ -1989,15 +2084,21 @@ impl Game {
                     self.pick_p1 = Some(0);
                 }
                 self.set_screen(Screen::Select);
+                // keyboard focus starts on the first hero card (buttons 0..1 are the mode buttons)
+                self.focus = 2;
                 audio.sfx("select");
             }
             Action::GoLevels => {
                 self.level_page = 0;
                 self.set_screen(Screen::Levels);
+                // keyboard focus starts on the first level card (buttons 0 and 1 are the < > page arrows)
+                self.focus = 2;
                 audio.sfx("select");
             }
             Action::GoSelect => {
                 self.set_screen(Screen::Select);
+                // buttons 0 and 1 are the mode buttons, the four hero cards start at index 2
+                self.focus = 2;
                 audio.sfx("select");
             }
             Action::GoHelp => {
@@ -2019,10 +2120,12 @@ impl Game {
             }
             Action::LevelPageNext => {
                 self.level_page = (self.level_page + 1) % 2;
+                self.focus = 2;
                 audio.sfx("menu");
             }
             Action::LevelPagePrev => {
                 self.level_page = (self.level_page + 1) % 2;
+                self.focus = 2;
                 audio.sfx("menu");
             }
             Action::GoRanking => {
@@ -2055,8 +2158,9 @@ impl Game {
                 self.select_turn = 0;
                 self.pick_p1 = None;
                 self.pick_p2 = None;
-                self.focus = 0;
                 audio.sfx("select");
+                // 1P: [mode, mode, 4 cards, ...] -> first card is 2; coop adds the two P1/P2 turn buttons
+                self.focus = if coop { 4 } else { 2 };
             }
             Action::PickChar(i) => {
                 if i == 3 && !self.save.konami {
