@@ -586,7 +586,7 @@ impl Game {
         font::text_c("EL SINDICATO DEL ASFALTO TE PASO POR ARRIBA... POR AHORA.", 240.0, 46.0, rgb(0xB8B4DA), 1.0);
         let stats = [
             ("PUNTUACION", format!("{}", self.score)),
-            ("NIVEL ALCANZADO", format!("{} / 10", self.level_index + 1)),
+            ("NIVEL ALCANZADO", if self.level_index >= 10 { "SECRETO".to_string() } else { format!("{} / 10", self.level_index + 1) }),
             ("ENEMIGOS DERROTADOS", format!("{}", self.run_kills)),
             ("TIEMPO TOTAL", format!("{:.1}S", self.run_time)),
         ];
